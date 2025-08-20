@@ -1,0 +1,50 @@
+export type Styles = {
+  ellipsisLine: string;
+  "fontSize-lg": string;
+  "fontSize-md": string;
+  "fontSize-sm": string;
+  "fontSize-xl": string;
+  "fontSize-xs": string;
+  "fontSize-xxl": string;
+  "fontSize-xxs": string;
+  "fontWeight-bold": string;
+  "fontWeight-normal": string;
+  "fontWeight-thin": string;
+  "letterSpacing-narrow": string;
+  "letterSpacing-normal": string;
+  "letterSpacing-wide": string;
+  line_1: string;
+  line_2: string;
+  line_3: string;
+  line_4: string;
+  "lineHeight-lg": string;
+  "lineHeight-md": string;
+  "lineHeight-sm": string;
+  "lineHeight-xl": string;
+  "lineHeight-xs": string;
+  "palette-alert": string;
+  "palette-base100": string;
+  "palette-base200": string;
+  "palette-base300": string;
+  "palette-base400": string;
+  "palette-base500": string;
+  "palette-base600": string;
+  "palette-black100": string;
+  "palette-black200": string;
+  "palette-caution": string;
+  "palette-facebook": string;
+  "palette-primary100": string;
+  "palette-primary200": string;
+  "palette-primary300": string;
+  "palette-primary400": string;
+  "palette-twitter-x": string;
+  "palette-white100": string;
+  scrollbar_hidden: string;
+  typography: string;
+};
+
+export type ClassNames = keyof Styles;
+
+declare const styles: Styles;
+
+export default styles;

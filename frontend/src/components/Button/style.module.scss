@@ -1,0 +1,78 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: borderRadius('xs');
+  @each $key, $value in $palettes {
+    #{'&.palette-' + $key } {
+      background-color: $value;
+      border: 1px solid $value;
+      &.dotted {
+        border: 1px dotted $value;
+      }
+      &.skeleton:hover {
+        background-color: $value;
+        * {
+          color: palette('primary-white');
+        }
+      }
+      &.dotted:hover {
+        background-color: rgba($value, 0.1);
+      }
+    }
+  }
+  &:hover {
+    opacity: 0.8;
+  }
+  &:disabled {
+    background-color: palette('base300');
+    border: 1px solid palette('base300');
+    &:hover {
+      opacity: 1;
+    }
+  }
+  &[disabled] {
+    cursor: not-allowed;
+  }
+  &.rounded {
+    border-radius: borderRadius('round');
+  }
+  &.wide {
+    width: 100%;
+  }
+  &.skeleton,
+  &.dotted {
+    background-color: transparent;
+  }
+  &.size- {
+    &xs {
+      padding: space('xs') space('xs');
+    }
+    &sm {
+      padding: space('xs') space('sm');
+    }
+    &md {
+      padding: space('sm') space('md');
+    }
+    &lg {
+      padding: space('sm') space('lg');
+    }
+    &xl {
+      padding: space('md') space('xl');
+    }
+  }
+}
+.contents {
+  display: flex;
+  align-items: center;
+}
+.prefix {
+  display: block;
+  margin-right: space('sm');
+}
+.suffix {
+  display: block;
+  margin-left: space('sm');
+}

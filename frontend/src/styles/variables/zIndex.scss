@@ -1,0 +1,9 @@
+$zIndex: (
+  common: 1,
+  header: 2,
+  modal: 3,
+);
+
+@function zIndex($key) {
+  @return map-get($zIndex, $key);
+}

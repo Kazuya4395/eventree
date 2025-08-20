@@ -1,0 +1,30 @@
+.not_found,
+.error {
+  display: flex;
+  flex-direction: column;
+  gap: space("lg");
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 80vh;
+  padding: space("md");
+  margin: 0 auto;
+  ._text {
+    text-align: center;
+  }
+  ._button {
+    width: 240px;
+  }
+}
+.section {
+  width: 100%;
+  margin-bottom: space("xl");
+}
+.full_section {
+  width: 100%;
+  background-color: palette("primary400");
+  ._inner {
+    width: 100%;
+    padding: space("xl") 0;
+  }
+}

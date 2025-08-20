@@ -1,0 +1,46 @@
+.typography {
+  font-style: normal;
+  word-break: break-all;
+  @each $key, $value in $palettes {
+    #{'&.palette-' + $key } {
+      color: $value;
+    }
+  }
+  @each $key, $value in $fontSizes {
+    #{'&.fontSize-' + $key } {
+      font-size: $value;
+    }
+  }
+  @each $key, $value in $fontWeights {
+    #{'&.fontWeight-' + $key } {
+      font-weight: $value;
+    }
+  }
+  @each $key, $value in $lineHeights {
+    #{'&.lineHeight-' + $key } {
+      line-height: $value;
+    }
+  }
+  @each $key, $value in $letterSpacings {
+    #{'&.letterSpacing-' + $key } {
+      letter-spacing: $value;
+    }
+  }
+  &.ellipsisLine {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    &.line_1 {
+      -webkit-line-clamp: 1;
+    }
+    &.line_2 {
+      -webkit-line-clamp: 2;
+    }
+    &.line_3 {
+      -webkit-line-clamp: 3;
+    }
+    &.line_4 {
+      -webkit-line-clamp: 4;
+    }
+  }
+}

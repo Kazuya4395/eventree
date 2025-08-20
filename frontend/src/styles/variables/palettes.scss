@@ -1,0 +1,23 @@
+$palettes: (
+  primary100: #9397c7,
+  primary200: #646787,
+  primary300: #353648,
+  primary400: #22232e,
+  black100: #333,
+  black200: #202124,
+  white100: #fff,
+  alert: #e01e5a,
+  caution: #ff8800,
+  base100: #666666,
+  base200: #929394,
+  base300: #cacacb,
+  base400: #e5e5e6,
+  base500: #f2f2f3,
+  base600: #f9f9f9,
+  facebook: #1877f2,
+  twitter-x: #000000,
+);
+
+@function palette($key) {
+  @return map-get($palettes, $key);
+}

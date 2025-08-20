@@ -1,0 +1,22 @@
+# Config
+.git
+.DS_Store
+
+# Test file
+**/__screenshots__
+**/__snapshots__
+**/test-results
+
+# Dependency directories
+node_modules
+
+# Build directory
+.next
+dist
+
+# Env
+.env
+.env.development
+.env.production
+.env.staging
+.env*local

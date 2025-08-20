@@ -1,0 +1,20 @@
+@use './palettes.scss' as *;
+
+$borderRadii: (
+  xxs: 2px,
+  xs: 4px,
+  sm: 8px,
+  md: 10px,
+  lg: 12px,
+  xl: 16px,
+  xxl: 18px,
+  round: 50em,
+);
+
+@function aspectRatio($key) {
+  @return map-get($aspectRatios, $key);
+}
+
+@function borderRadius($key) {
+  @return map-get($borderRadii, $key);
+}
