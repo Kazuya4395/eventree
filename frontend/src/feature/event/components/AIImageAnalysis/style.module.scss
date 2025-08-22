@@ -1,0 +1,127 @@
+// AI画像解析セクション
+.aiSection {
+  display: flex;
+  flex-direction: column;
+  gap: space("lg");
+  background: linear-gradient(
+    135deg,
+    rgba(76, 175, 80, 0.05),
+    rgba(33, 150, 243, 0.05)
+  );
+  border: 2px dashed palette("primary100");
+  border-radius: 12px;
+  padding: space("lg");
+
+  @include mq(md) {
+    padding: space("xl");
+  }
+}
+
+.sectionTitle {
+  padding-bottom: space("sm");
+  border-bottom: 2px solid palette("primary100");
+  font-weight: bold;
+  color: palette("black100");
+}
+
+.aiIcon {
+  font-size: 24px;
+}
+
+.aiDescription {
+  color: palette("base100");
+  font-style: italic;
+}
+
+.aiContent {
+  display: flex;
+  flex-direction: column;
+  gap: space("md");
+}
+
+.uploadArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  border: 2px dashed palette("base300");
+  border-radius: 8px;
+  background: palette("white100");
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: palette("primary100");
+    background: rgba(76, 175, 80, 0.02);
+  }
+}
+
+.fileInput {
+  display: none;
+}
+
+.uploadLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: space("sm");
+  padding: space("lg");
+  cursor: pointer;
+  text-align: center;
+}
+
+.uploadIcon {
+  font-size: 48px;
+  opacity: 0.6;
+}
+
+.uploadText {
+  font-weight: 500;
+  color: palette("black100");
+  margin: 0;
+}
+
+.uploadSubtext {
+  color: palette("base200");
+  margin: 0;
+}
+
+.imagePreview {
+  display: flex;
+  flex-direction: column;
+  gap: space("md");
+  align-items: center;
+}
+
+.previewImage {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.imageActions {
+  display: flex;
+  gap: space("sm");
+  align-items: center;
+}
+
+// レスポンシブ対応
+@include mq(sm) {
+  .aiSection {
+    padding: space("md");
+  }
+
+  .uploadArea {
+    min-height: 150px;
+  }
+
+  .uploadIcon {
+    font-size: 36px;
+  }
+
+  .imageActions {
+    flex-direction: column;
+    width: 100%;
+  }
+}

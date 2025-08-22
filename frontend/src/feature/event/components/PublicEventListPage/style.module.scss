@@ -1,0 +1,249 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: space("lg");
+
+  @media (max-width: 768px) {
+    padding: space("md");
+  }
+}
+
+.header {
+  margin-bottom: space("xl");
+  text-align: center;
+}
+
+.titleSection {
+  display: flex;
+  flex-direction: column;
+  gap: space("sm");
+}
+
+.filterSection {
+  display: flex;
+  flex-direction: column;
+  gap: space("md");
+  margin-bottom: space("lg");
+  padding: space("lg");
+  background: palette("gray50");
+  border-radius: borderRadius("md");
+  border: 1px solid palette("gray200");
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.searchBox {
+  flex: 1;
+  max-width: 400px;
+
+  @media (min-width: 768px) {
+    margin-right: space("lg");
+  }
+}
+
+.filterControls {
+  display: flex;
+  gap: space("md");
+  flex-wrap: wrap;
+}
+
+.selectWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 180px;
+}
+
+.selectIcon {
+  position: absolute;
+  left: space("sm");
+  color: palette("gray500");
+  z-index: 1;
+  pointer-events: none;
+}
+
+.selectWrapper select {
+  padding-left: 40px !important;
+}
+
+.resultCount {
+  margin-bottom: space("lg");
+  text-align: center;
+}
+
+.eventGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: space("lg");
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: space("md");
+  }
+}
+
+.eventCard {
+  display: block;
+  background: palette("white100");
+  border: 1px solid palette("gray200");
+  border-radius: borderRadius("md");
+  padding: space("lg");
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-color: palette("primary300");
+  }
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: space("md");
+}
+
+.categoryBadge {
+  background: palette("primary100");
+  color: palette("primary700");
+  padding: space("xs") space("sm");
+  border-radius: borderRadius("lg");
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dateInfo {
+  display: flex;
+  align-items: center;
+  gap: space("xs");
+  color: palette("gray600");
+  font-size: 12px;
+
+  svg {
+    color: palette("gray500");
+  }
+}
+
+.cardContent {
+  margin-bottom: space("md");
+}
+
+.eventTitle {
+  margin-bottom: space("sm");
+  line-height: 1.4;
+}
+
+.eventDescription {
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardDetails {
+  display: flex;
+  flex-direction: column;
+  gap: space("sm");
+  margin-bottom: space("md");
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  gap: space("xs");
+
+  svg {
+    color: palette("gray500");
+    flex-shrink: 0;
+  }
+
+  span {
+    line-height: 1.4;
+  }
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: space("md");
+  border-top: 1px solid palette("gray100");
+}
+
+.eventOptions {
+  display: flex;
+  gap: space("xs");
+  flex-wrap: wrap;
+}
+
+.optionTag {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: palette("gray100");
+  color: palette("gray700");
+  padding: 2px space("xs");
+  border-radius: borderRadius("xs");
+  font-size: 10px;
+
+  svg {
+    color: palette("gray600");
+  }
+}
+
+.emptyState {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: space("xxl");
+  background: palette("gray50");
+  border-radius: borderRadius("md");
+  border: 2px dashed palette("gray300");
+
+  p:first-child {
+    margin-bottom: space("sm");
+  }
+}
+
+// レスポンシブ対応
+@media (max-width: 480px) {
+  .container {
+    padding: space("sm");
+  }
+
+  .filterSection {
+    padding: space("md");
+  }
+
+  .filterControls {
+    flex-direction: column;
+  }
+
+  .selectWrapper {
+    min-width: auto;
+  }
+
+  .eventCard {
+    padding: space("md");
+  }
+
+  .cardHeader {
+    flex-direction: column;
+    gap: space("sm");
+    align-items: flex-start;
+  }
+
+  .cardFooter {
+    flex-direction: column;
+    gap: space("sm");
+    align-items: flex-start;
+  }
+}

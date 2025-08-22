@@ -1,0 +1,69 @@
+@import "../../../../styles/variables";
+
+.container {
+  width: 100%;
+}
+
+.header {
+  margin-bottom: space("lg");
+}
+
+.description {
+  margin-bottom: space("xl");
+}
+
+.section {
+  margin-top: space("xl");
+}
+
+.sectionTitle {
+  margin-bottom: space("md");
+}
+
+.overviewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: space("md");
+  margin-top: space("md");
+}
+
+.quickAccessGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: space("md");
+  margin-top: space("md");
+}
+
+.card {
+  padding: space("lg");
+  background-color: palette("white100");
+  border-radius: borderRadius("md");
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.quickAccessCard {
+  @extend .card;
+  text-align: center;
+}
+
+.cardTitle {
+  margin-bottom: space("xs");
+}
+
+.cardValue {
+  font-weight: bold;
+  margin-top: space("xs");
+}
+
+.quickAccessIcon {
+  color: palette("primary100");
+  margin-bottom: space("md");
+}
+
+.quickAccessTitle {
+  margin-bottom: space("md");
+}
+
+.quickAccessButton {
+  width: 100%;
+}

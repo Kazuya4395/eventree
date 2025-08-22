@@ -1,0 +1,43 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: space("xl");
+  max-width: 800px;
+  margin: 0 auto;
+  padding: space("lg");
+
+  @include mq(md) {
+    padding: space("xl");
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: space("sm");
+  text-align: center;
+
+  @include mq(md) {
+    gap: space("md");
+  }
+}
+
+.title {
+  color: palette("black100");
+  font-weight: bold;
+}
+
+.description {
+  color: palette("base100");
+  line-height: 1.6;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: space("xxl");
+
+  @include mq(md) {
+    gap: space("xxxl");
+  }
+}

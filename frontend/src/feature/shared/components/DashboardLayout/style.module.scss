@@ -1,0 +1,221 @@
+.container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+.hamburgerButton {
+  position: fixed;
+  top: space("md");
+  right: space("md");
+  z-index: 20;
+  background: palette("primary300");
+  border: none;
+  border-radius: borderRadius("xs");
+  padding: space("sm");
+  cursor: pointer;
+  display: none; // デスクトップでは非表示
+  align-items: center;
+  justify-content: center;
+  color: palette("white100");
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: palette("primary200");
+  }
+
+  // モバイル時のみ表示
+  @media (max-width: 768px) {
+    display: flex;
+  }
+}
+
+.sidebar {
+  width: 280px;
+  background-color: palette("primary300");
+  border-right: 1px solid palette("base200");
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  transition: all 0.3s ease;
+
+  &.open {
+    transform: translateX(0);
+    width: 280px;
+  }
+
+  &.closed {
+    transform: translateX(0);
+    width: 80px;
+
+    // デスクトップでは幅を縮小、モバイルでは完全に隠す
+    @media (max-width: 768px) {
+      transform: translateX(-100%);
+      width: 100%;
+    }
+  }
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 5;
+  display: none;
+
+  @media (max-width: 768px) {
+    display: block;
+  }
+}
+
+.sidebarHeader {
+  padding: space("xl") space("md");
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebarNav {
+  flex: 1;
+  padding: space("md") 0;
+  overflow-y: auto;
+}
+
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navItem {
+  margin: 0;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  padding: space("sm") space("md");
+  text-decoration: none;
+  color: palette("white100");
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-left-color: palette("accent100");
+  }
+
+  &.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-left-color: palette("accent100");
+  }
+
+  // 閉じた状態でのスタイル調整
+  .sidebar.closed & {
+    justify-content: center;
+    padding: space("sm");
+  }
+}
+
+.navIcon {
+  margin-right: space("sm");
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+
+  // 閉じた状態ではマージンを削除
+  .sidebar.closed & {
+    margin-right: 0;
+  }
+}
+
+.sidebarFooter {
+  padding: space("md");
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+}
+
+.toggleButton {
+  background: none;
+  border: none;
+  color: palette("white100");
+  cursor: pointer;
+  padding: space("sm");
+  border-radius: borderRadius("xs");
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s ease;
+
+  &.mainWithSidebar {
+    margin-left: 280px;
+  }
+
+  &.mainFullWidth {
+    margin-left: 80px;
+
+    @media (max-width: 768px) {
+      margin-left: 0;
+    }
+  }
+}
+
+.content {
+  flex: 1;
+  padding: space("xl");
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+// レスポンシブ対応
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .content {
+    padding: space("md");
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: space("sm");
+  }
+}

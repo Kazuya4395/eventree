@@ -1,6 +1,7 @@
 export type Styles = {
+  layout: string;
+  main: string;
   scrollbar_hidden: string;
-  wrapper: string;
 };
 
 export type ClassNames = keyof Styles;

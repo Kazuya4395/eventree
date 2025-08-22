@@ -1,0 +1,78 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  input[type='checkbox'] {
+    display: none;
+  }
+  input[type='checkbox'] + label {
+    position: relative;
+    box-sizing: content-box;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+    cursor: pointer;
+    background-color: palette('base400');
+    border: 1px solid palette('base300');
+    border-radius: borderRadius('round');
+  }
+  input[type='checkbox']:checked + label {
+    background-color: palette('primary100');
+    border-color: palette('primary100');
+    transition-delay: 0.1s;
+  }
+  input[type='checkbox'] + label:before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 20px;
+    height: 20px;
+    content: '';
+    background-color: palette('white100');
+    border-radius: borderRadius('round');
+    box-shadow: 2px 2px 4px palette('base200');
+    transition: all 0.3s ease;
+  }
+  input[type='checkbox']:checked + label:before {
+    box-shadow: none;
+    transform: translateX(100%);
+    transition: all 0.3s ease;
+  }
+  input[type='checkbox']:disabled + label {
+    cursor: not-allowed;
+    background-color: palette('base300');
+    border-color: palette('base300');
+  }
+  &.size- {
+    &sm {
+      input[type='checkbox'] + label {
+        width: 20px;
+        height: 10px;
+      }
+      input[type='checkbox'] + label:before {
+        width: 10px;
+        height: 10px;
+      }
+    }
+    &md {
+      input[type='checkbox'] + label {
+        width: 40px;
+        height: 20px;
+      }
+      input[type='checkbox'] + label:before {
+        width: 20px;
+        height: 20px;
+      }
+    }
+    &lg {
+      input[type='checkbox'] + label {
+        width: 60px;
+        height: 30px;
+      }
+      input[type='checkbox'] + label:before {
+        width: 30px;
+        height: 30px;
+      }
+    }
+  }
+}
