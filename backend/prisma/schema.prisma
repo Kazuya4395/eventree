@@ -1,0 +1,294 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator nestgraphql {
+  provider               = "node node_modules/prisma-nestjs-graphql"
+  output                 = "../src/@generated/prisma-nestjs-graphql"
+  fields_Validator_from  = "class-validator"
+  fields_Validator_input = true
+  decorate_1_type        = "Create@(One|Many)*Args"
+  decorate_1_field       = data
+  decorate_1_name        = ValidateNested
+  decorate_1_from        = "class-validator"
+  decorate_1_arguments   = "[]"
+  decorate_2_type        = "Create@(One|Many)*Args"
+  decorate_2_field       = data
+  decorate_2_from        = "class-transformer"
+  decorate_2_arguments   = "['() => {propertyType.0}']"
+  decorate_2_name        = Type
+}
+
+model User {
+  id        Int         @id @default(autoincrement())
+  detailId  Int?        @unique @db.Int
+  authId    Int?        @unique @db.Int
+  uuid      String      @unique @default(uuid())
+  status    Status      @default(publish)
+  createdAt DateTime    @default(now()) @db.DateTime(6)
+  updatedAt DateTime    @default(now()) @updatedAt @db.DateTime(6)
+  detail    UserDetail? @relation(fields: [detailId], references: [id])
+  auth      UserAuth?   @relation(fields: [authId], references: [id])
+  events    Event[]
+  payments  Payment[]
+  files     UploadedFile[]
+  imageAnalyses ImageAnalysis[]
+}
+
+model UserDetail {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(255)
+  displayName String?  @db.VarChar(255)
+  email       String   @unique @db.VarChar(255)
+  image       String?  @db.VarChar(255)
+  bio         String?  @db.LongText
+  createdAt   DateTime @default(now()) @db.DateTime(6)
+  updatedAt   DateTime @default(now()) @updatedAt @db.DateTime(6)
+  user        User?
+}
+
+model UserAuth {
+  id              Int      @id @default(autoincrement())
+  instagramId     String?  @unique @db.VarChar(255)
+  instagramToken  String?  @db.VarChar(500)
+  accessToken     String?  @db.VarChar(500)
+  refreshToken    String?  @db.VarChar(500)
+  tokenExpiresAt  DateTime? @db.DateTime(6)
+  createdAt       DateTime @default(now()) @db.DateTime(6)
+  updatedAt       DateTime @default(now()) @updatedAt @db.DateTime(6)
+  user            User?
+}
+
+model Event {
+  id          Int              @id @default(autoincrement())
+  userId      Int              @db.Int
+  categoryId  Int?             @db.Int
+  title       String           @db.VarChar(255)
+  description String?          @db.LongText
+  location    String?          @db.VarChar(255)
+  startDate   DateTime         @db.DateTime(6)
+  endDate     DateTime?        @db.DateTime(6)
+  imageUrl    String?          @db.VarChar(500)
+  maxAttendees Int?            @db.Int
+  price       Decimal?         @db.Decimal(10, 2)
+  currency    String           @default("JPY") @db.VarChar(3)
+  status      EventStatus      @default(draft)
+  isPremium   Boolean          @default(false)
+  createdAt   DateTime         @default(now()) @db.DateTime(6)
+  updatedAt   DateTime         @default(now()) @updatedAt @db.DateTime(6)
+  user        User             @relation(fields: [userId], references: [id])
+  category    EventCategory?   @relation(fields: [categoryId], references: [id])
+  views       EventView[]
+  premiumFeatures EventPremiumFeature[]
+  
+  @@index([userId], name: "userId")
+  @@index([categoryId], name: "categoryId")
+  @@index([startDate], name: "startDate")
+  @@index([status], name: "status")
+}
+
+model EventCategory {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(255)
+  displayName String?  @db.VarChar(255)
+  description String?  @db.LongText
+  color       String?  @db.VarChar(7)
+  icon        String?  @db.VarChar(255)
+  createdAt   DateTime @default(now()) @db.DateTime(6)
+  updatedAt   DateTime @default(now()) @updatedAt @db.DateTime(6)
+  events      Event[]
+}
+
+model EventView {
+  id        Int      @id @default(autoincrement())
+  eventId   Int      @db.Int
+  sessionId String   @db.VarChar(255)
+  ipAddress String?  @db.VarChar(45)
+  userAgent String?  @db.VarChar(500)
+  createdAt DateTime @default(now()) @db.DateTime(6)
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  
+  @@index([eventId], name: "eventId")
+  @@index([sessionId], name: "sessionId")
+}
+
+model PremiumFeature {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(255)
+  displayName String   @db.VarChar(255)
+  description String?  @db.LongText
+  price       Decimal  @db.Decimal(10, 2)
+  currency    String   @default("JPY") @db.VarChar(3)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now()) @db.DateTime(6)
+  updatedAt   DateTime @default(now()) @updatedAt @db.DateTime(6)
+  eventFeatures EventPremiumFeature[]
+  paymentItems PaymentItem[]
+}
+
+model EventPremiumFeature {
+  eventId   Int            @db.Int
+  featureId Int            @db.Int
+  createdAt DateTime       @default(now()) @db.DateTime(6)
+  event     Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  feature   PremiumFeature @relation(fields: [featureId], references: [id])
+  
+  @@id([eventId, featureId])
+  @@index([eventId], name: "eventId")
+  @@index([featureId], name: "featureId")
+}
+
+model Payment {
+  id                Int           @id @default(autoincrement())
+  userId            Int           @db.Int
+  stripePaymentId   String        @unique @db.VarChar(255)
+  stripeCustomerId  String?       @db.VarChar(255)
+  amount            Decimal       @db.Decimal(10, 2)
+  currency          String        @default("JPY") @db.VarChar(3)
+  status            PaymentStatus @default(pending)
+  paymentMethod     String?       @db.VarChar(255)
+  description       String?       @db.LongText
+  metadata          Json?
+  paidAt            DateTime?     @db.DateTime(6)
+  createdAt         DateTime      @default(now()) @db.DateTime(6)
+  updatedAt         DateTime      @default(now()) @updatedAt @db.DateTime(6)
+  user              User          @relation(fields: [userId], references: [id])
+  items             PaymentItem[]
+  
+  @@index([userId], name: "userId")
+  @@index([stripePaymentId], name: "stripePaymentId")
+  @@index([status], name: "status")
+}
+
+model PaymentItem {
+  id        Int            @id @default(autoincrement())
+  paymentId Int            @db.Int
+  featureId Int            @db.Int
+  quantity  Int            @default(1) @db.Int
+  unitPrice Decimal        @db.Decimal(10, 2)
+  totalPrice Decimal       @db.Decimal(10, 2)
+  createdAt DateTime       @default(now()) @db.DateTime(6)
+  payment   Payment        @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  feature   PremiumFeature @relation(fields: [featureId], references: [id])
+  
+  @@index([paymentId], name: "paymentId")
+  @@index([featureId], name: "featureId")
+}
+
+model UploadedFile {
+  id          Int        @id @default(autoincrement())
+  userId      Int        @db.Int
+  filename    String     @db.VarChar(255)
+  originalName String    @db.VarChar(255)
+  mimeType    String     @db.VarChar(255)
+  size        Int        @db.Int
+  url         String     @db.VarChar(500)
+  storageType StorageType @default(gcs)
+  bucketName  String?    @db.VarChar(255)
+  objectKey   String?    @db.VarChar(500)
+  isOptimized Boolean    @default(false)
+  optimizedUrl String?   @db.VarChar(500)
+  createdAt   DateTime   @default(now()) @db.DateTime(6)
+  updatedAt   DateTime   @default(now()) @updatedAt @db.DateTime(6)
+  user        User       @relation(fields: [userId], references: [id])
+  analyses    ImageAnalysis[]
+  
+  @@index([userId], name: "userId")
+  @@index([mimeType], name: "mimeType")
+}
+
+model ImageAnalysis {
+  id              Int          @id @default(autoincrement())
+  userId          Int          @db.Int
+  fileId          Int          @db.Int
+  aiService       AIService    @default(google_vision)
+  analysisType    AnalysisType @default(text_detection)
+  status          AnalysisStatus @default(pending)
+  requestData     Json?
+  responseData    Json?
+  extractedText   String?      @db.LongText
+  detectedObjects Json?
+  confidence      Float?       @db.Float
+  processingTime  Int?         @db.Int
+  errorMessage    String?      @db.LongText
+  createdAt       DateTime     @default(now()) @db.DateTime(6)
+  updatedAt       DateTime     @default(now()) @updatedAt @db.DateTime(6)
+  user            User         @relation(fields: [userId], references: [id])
+  file            UploadedFile @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  
+  @@index([userId], name: "userId")
+  @@index([fileId], name: "fileId")
+  @@index([status], name: "status")
+  @@index([aiService], name: "aiService")
+}
+
+model AIServiceUsage {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @db.Int
+  service     AIService
+  operation   String    @db.VarChar(255)
+  requestCount Int      @default(1) @db.Int
+  cost        Decimal?  @db.Decimal(10, 4)
+  currency    String    @default("USD") @db.VarChar(3)
+  date        DateTime  @default(now()) @db.Date
+  createdAt   DateTime  @default(now()) @db.DateTime(6)
+  
+  @@index([userId], name: "userId")
+  @@index([service], name: "service")
+  @@index([date], name: "date")
+  @@unique([userId, service, operation, date], name: "unique_daily_usage")
+}
+
+enum Status {
+  publish
+  pending
+  private
+  future
+}
+
+enum EventStatus {
+  draft
+  published
+  cancelled
+  completed
+}
+
+enum PaymentStatus {
+  pending
+  processing
+  succeeded
+  failed
+  cancelled
+  refunded
+}
+
+enum StorageType {
+  gcs
+  s3
+  local
+}
+
+enum AIService {
+  google_vision
+  google_gemini
+  aws_rekognition
+}
+
+enum AnalysisType {
+  text_detection
+  object_detection
+  event_extraction
+  image_classification
+}
+
+enum AnalysisStatus {
+  pending
+  processing
+  completed
+  failed
+}

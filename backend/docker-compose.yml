@@ -1,0 +1,62 @@
+version: '3.8'
+
+x-dev-base: &base
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  environment:
+    DATABASE_URL: mysql://root:password@mysql/eventree_db  
+  env_file:
+    - .env     
+  volumes:
+    - .:/usr/src/app
+    - /usr/src/app/node_modules
+
+services:  
+  mysql:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: '${MYSQL_ROOT_PASSWORD}'
+      MYSQL_USER: '${MYSQL_USER}'
+      MYSQL_PASSWORD: '${MYSQL_PASSWORD}'
+      MYSQL_DATABASE: '${MYSQL_DATABASE}'
+    ports:
+      - '${MYSQL_PORT}:3306'
+    env_file:
+      - .env    
+    volumes:
+      - ./mysql/mysql_data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/conf.d/my.cnf
+  
+  redis:
+    image: redis:7-alpine
+    restart: always
+    ports:
+      - '${REDIS_PORT}:6379'
+    volumes:
+      - ./redis/redis_data:/data
+    command: redis-server --appendonly yes
+  
+  migrate:
+    << : *base
+    image: eventree-backend:migrate
+    container_name: eventree-backend_migrate
+    working_dir: /usr/src/app
+    command: npm run prisma:generate && npm run prisma:push
+    depends_on:
+      - mysql    
+
+  app:
+    << : *base
+    image: eventree-backend:dev
+    container_name: eventree-backend_app
+    working_dir: /usr/src/app
+    tty: true
+    command: npm run dev
+    ports:
+      - '${PORT}:${PORT}'
+    depends_on:
+      - mysql
+      - redis
+      - migrate

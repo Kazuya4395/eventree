@@ -1,0 +1,3342 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+enum AIService {
+  aws_rekognition
+  google_gemini
+  google_vision
+}
+
+type AggregateEvent {
+  _avg: EventAvgAggregate
+  _count: EventCountAggregate
+  _max: EventMaxAggregate
+  _min: EventMinAggregate
+  _sum: EventSumAggregate
+}
+
+enum AnalysisStatus {
+  completed
+  failed
+  pending
+  processing
+}
+
+enum AnalysisType {
+  event_extraction
+  image_classification
+  object_detection
+  text_detection
+}
+
+input BoolFieldUpdateOperationsInput {
+  set: Boolean
+}
+
+input BoolFilter {
+  equals: Boolean
+  not: NestedBoolFilter
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input DateTimeFieldUpdateOperationsInput {
+  set: DateTime
+}
+
+input DateTimeFilter {
+  equals: DateTime
+  gt: DateTime
+  gte: DateTime
+  in: [DateTime!]
+  lt: DateTime
+  lte: DateTime
+  not: NestedDateTimeFilter
+  notIn: [DateTime!]
+}
+
+input DateTimeNullableFilter {
+  equals: DateTime
+  gt: DateTime
+  gte: DateTime
+  in: [DateTime!]
+  lt: DateTime
+  lte: DateTime
+  not: NestedDateTimeNullableFilter
+  notIn: [DateTime!]
+}
+
+"""An arbitrary-precision Decimal type"""
+scalar Decimal
+
+input DecimalFieldUpdateOperationsInput {
+  decrement: Decimal
+  divide: Decimal
+  increment: Decimal
+  multiply: Decimal
+  set: Decimal
+}
+
+input DecimalFilter {
+  equals: Decimal
+  gt: Decimal
+  gte: Decimal
+  in: [Decimal!]
+  lt: Decimal
+  lte: Decimal
+  not: NestedDecimalFilter
+  notIn: [Decimal!]
+}
+
+input DecimalNullableFilter {
+  equals: Decimal
+  gt: Decimal
+  gte: Decimal
+  in: [Decimal!]
+  lt: Decimal
+  lte: Decimal
+  not: NestedDecimalNullableFilter
+  notIn: [Decimal!]
+}
+
+input EnumAIServiceFieldUpdateOperationsInput {
+  set: AIService
+}
+
+input EnumAIServiceFilter {
+  equals: AIService
+  in: [AIService!]
+  not: NestedEnumAIServiceFilter
+  notIn: [AIService!]
+}
+
+input EnumAnalysisStatusFieldUpdateOperationsInput {
+  set: AnalysisStatus
+}
+
+input EnumAnalysisStatusFilter {
+  equals: AnalysisStatus
+  in: [AnalysisStatus!]
+  not: NestedEnumAnalysisStatusFilter
+  notIn: [AnalysisStatus!]
+}
+
+input EnumAnalysisTypeFieldUpdateOperationsInput {
+  set: AnalysisType
+}
+
+input EnumAnalysisTypeFilter {
+  equals: AnalysisType
+  in: [AnalysisType!]
+  not: NestedEnumAnalysisTypeFilter
+  notIn: [AnalysisType!]
+}
+
+input EnumEventStatusFieldUpdateOperationsInput {
+  set: EventStatus
+}
+
+input EnumEventStatusFilter {
+  equals: EventStatus
+  in: [EventStatus!]
+  not: NestedEnumEventStatusFilter
+  notIn: [EventStatus!]
+}
+
+input EnumPaymentStatusFieldUpdateOperationsInput {
+  set: PaymentStatus
+}
+
+input EnumPaymentStatusFilter {
+  equals: PaymentStatus
+  in: [PaymentStatus!]
+  not: NestedEnumPaymentStatusFilter
+  notIn: [PaymentStatus!]
+}
+
+input EnumStatusFieldUpdateOperationsInput {
+  set: Status
+}
+
+input EnumStatusFilter {
+  equals: Status
+  in: [Status!]
+  not: NestedEnumStatusFilter
+  notIn: [Status!]
+}
+
+input EnumStorageTypeFieldUpdateOperationsInput {
+  set: StorageType
+}
+
+input EnumStorageTypeFilter {
+  equals: StorageType
+  in: [StorageType!]
+  not: NestedEnumStorageTypeFilter
+  notIn: [StorageType!]
+}
+
+type Event {
+  _count: EventCount!
+  category: EventCategory
+  categoryId: Int
+  createdAt: DateTime!
+  currency: String!
+  description: String
+  endDate: DateTime
+  id: ID!
+  imageUrl: String
+  isPremium: Boolean!
+  location: String
+  maxAttendees: Int
+  premiumFeatures: [EventPremiumFeature!]
+  price: Decimal
+  startDate: DateTime!
+  status: EventStatus!
+  title: String!
+  updatedAt: DateTime!
+  user: User!
+  userId: Int!
+  views: [EventView!]
+}
+
+type EventAvgAggregate {
+  categoryId: Float
+  id: Float
+  maxAttendees: Float
+  price: Decimal
+  userId: Float
+}
+
+input EventAvgAggregateInput {
+  categoryId: Boolean
+  id: Boolean
+  maxAttendees: Boolean
+  price: Boolean
+  userId: Boolean
+}
+
+type EventCategory {
+  _count: EventCategoryCount!
+  color: String
+  createdAt: DateTime!
+  description: String
+  displayName: String
+  events: [Event!]
+  icon: String
+  id: ID!
+  name: String!
+  updatedAt: DateTime!
+}
+
+type EventCategoryCount {
+  events: Int!
+}
+
+input EventCategoryCreateNestedOneWithoutEventsInput {
+  connect: EventCategoryWhereUniqueInput
+  connectOrCreate: EventCategoryCreateOrConnectWithoutEventsInput
+  create: EventCategoryCreateWithoutEventsInput
+}
+
+input EventCategoryCreateOrConnectWithoutEventsInput {
+  create: EventCategoryCreateWithoutEventsInput!
+  where: EventCategoryWhereUniqueInput!
+}
+
+input EventCategoryCreateWithoutEventsInput {
+  color: String
+  createdAt: DateTime
+  description: String
+  displayName: String
+  icon: String
+  name: String!
+  updatedAt: DateTime
+}
+
+input EventCategoryNullableScalarRelationFilter {
+  is: EventCategoryWhereInput
+  isNot: EventCategoryWhereInput
+}
+
+enum EventCategoryOrderByRelevanceFieldEnum {
+  color
+  description
+  displayName
+  icon
+  name
+}
+
+input EventCategoryOrderByRelevanceInput {
+  fields: [EventCategoryOrderByRelevanceFieldEnum!]!
+  search: String!
+  sort: SortOrder!
+}
+
+input EventCategoryOrderByWithRelationInput {
+  _relevance: EventCategoryOrderByRelevanceInput
+  color: SortOrderInput
+  createdAt: SortOrder
+  description: SortOrderInput
+  displayName: SortOrderInput
+  events: EventOrderByRelationAggregateInput
+  icon: SortOrderInput
+  id: SortOrder
+  name: SortOrder
+  updatedAt: SortOrder
+}
+
+input EventCategoryUpdateOneWithoutEventsNestedInput {
+  connect: EventCategoryWhereUniqueInput
+  connectOrCreate: EventCategoryCreateOrConnectWithoutEventsInput
+  create: EventCategoryCreateWithoutEventsInput
+  delete: EventCategoryWhereInput
+  disconnect: EventCategoryWhereInput
+  update: EventCategoryUpdateToOneWithWhereWithoutEventsInput
+  upsert: EventCategoryUpsertWithoutEventsInput
+}
+
+input EventCategoryUpdateToOneWithWhereWithoutEventsInput {
+  data: EventCategoryUpdateWithoutEventsInput!
+  where: EventCategoryWhereInput
+}
+
+input EventCategoryUpdateWithoutEventsInput {
+  color: NullableStringFieldUpdateOperationsInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  description: NullableStringFieldUpdateOperationsInput
+  displayName: NullableStringFieldUpdateOperationsInput
+  icon: NullableStringFieldUpdateOperationsInput
+  name: StringFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+}
+
+input EventCategoryUpsertWithoutEventsInput {
+  create: EventCategoryCreateWithoutEventsInput!
+  update: EventCategoryUpdateWithoutEventsInput!
+  where: EventCategoryWhereInput
+}
+
+input EventCategoryWhereInput {
+  AND: [EventCategoryWhereInput!]
+  NOT: [EventCategoryWhereInput!]
+  OR: [EventCategoryWhereInput!]
+  color: StringNullableFilter
+  createdAt: DateTimeFilter
+  description: StringNullableFilter
+  displayName: StringNullableFilter
+  events: EventListRelationFilter
+  icon: StringNullableFilter
+  id: IntFilter
+  name: StringFilter
+  updatedAt: DateTimeFilter
+}
+
+input EventCategoryWhereUniqueInput {
+  AND: [EventCategoryWhereInput!]
+  NOT: [EventCategoryWhereInput!]
+  OR: [EventCategoryWhereInput!]
+  color: StringNullableFilter
+  createdAt: DateTimeFilter
+  description: StringNullableFilter
+  displayName: StringNullableFilter
+  events: EventListRelationFilter
+  icon: StringNullableFilter
+  id: Int
+  name: String
+  updatedAt: DateTimeFilter
+}
+
+type EventCount {
+  premiumFeatures: Int!
+  views: Int!
+}
+
+type EventCountAggregate {
+  _all: Int!
+  categoryId: Int!
+  createdAt: Int!
+  currency: Int!
+  description: Int!
+  endDate: Int!
+  id: Int!
+  imageUrl: Int!
+  isPremium: Int!
+  location: Int!
+  maxAttendees: Int!
+  price: Int!
+  startDate: Int!
+  status: Int!
+  title: Int!
+  updatedAt: Int!
+  userId: Int!
+}
+
+input EventCountAggregateInput {
+  _all: Boolean
+  categoryId: Boolean
+  createdAt: Boolean
+  currency: Boolean
+  description: Boolean
+  endDate: Boolean
+  id: Boolean
+  imageUrl: Boolean
+  isPremium: Boolean
+  location: Boolean
+  maxAttendees: Boolean
+  price: Boolean
+  startDate: Boolean
+  status: Boolean
+  title: Boolean
+  updatedAt: Boolean
+  userId: Boolean
+}
+
+input EventCreateInput {
+  category: EventCategoryCreateNestedOneWithoutEventsInput
+  createdAt: DateTime
+  currency: String
+  description: String
+  endDate: DateTime
+  imageUrl: String
+  isPremium: Boolean
+  location: String
+  maxAttendees: Int
+  premiumFeatures: EventPremiumFeatureCreateNestedManyWithoutEventInput
+  price: Decimal
+  startDate: DateTime!
+  status: EventStatus
+  title: String!
+  updatedAt: DateTime
+  user: UserCreateNestedOneWithoutEventsInput!
+  views: EventViewCreateNestedManyWithoutEventInput
+}
+
+input EventCreateManyUserInput {
+  categoryId: Int
+  createdAt: DateTime
+  currency: String
+  description: String
+  endDate: DateTime
+  id: Int
+  imageUrl: String
+  isPremium: Boolean
+  location: String
+  maxAttendees: Int
+  price: Decimal
+  startDate: DateTime!
+  status: EventStatus
+  title: String!
+  updatedAt: DateTime
+}
+
+input EventCreateManyUserInputEnvelope {
+  data: [EventCreateManyUserInput!]!
+  skipDuplicates: Boolean
+}
+
+input EventCreateNestedManyWithoutUserInput {
+  connect: [EventWhereUniqueInput!]
+  connectOrCreate: [EventCreateOrConnectWithoutUserInput!]
+  create: [EventCreateWithoutUserInput!]
+  createMany: EventCreateManyUserInputEnvelope
+}
+
+input EventCreateNestedOneWithoutPremiumFeaturesInput {
+  connect: EventWhereUniqueInput
+  connectOrCreate: EventCreateOrConnectWithoutPremiumFeaturesInput
+  create: EventCreateWithoutPremiumFeaturesInput
+}
+
+input EventCreateOrConnectWithoutPremiumFeaturesInput {
+  create: EventCreateWithoutPremiumFeaturesInput!
+  where: EventWhereUniqueInput!
+}
+
+input EventCreateOrConnectWithoutUserInput {
+  create: EventCreateWithoutUserInput!
+  where: EventWhereUniqueInput!
+}
+
+input EventCreateWithoutPremiumFeaturesInput {
+  category: EventCategoryCreateNestedOneWithoutEventsInput
+  createdAt: DateTime
+  currency: String
+  description: String
+  endDate: DateTime
+  imageUrl: String
+  isPremium: Boolean
+  location: String
+  maxAttendees: Int
+  price: Decimal
+  startDate: DateTime!
+  status: EventStatus
+  title: String!
+  updatedAt: DateTime
+  user: UserCreateNestedOneWithoutEventsInput!
+  views: EventViewCreateNestedManyWithoutEventInput
+}
+
+input EventCreateWithoutUserInput {
+  category: EventCategoryCreateNestedOneWithoutEventsInput
+  createdAt: DateTime
+  currency: String
+  description: String
+  endDate: DateTime
+  imageUrl: String
+  isPremium: Boolean
+  location: String
+  maxAttendees: Int
+  premiumFeatures: EventPremiumFeatureCreateNestedManyWithoutEventInput
+  price: Decimal
+  startDate: DateTime!
+  status: EventStatus
+  title: String!
+  updatedAt: DateTime
+  views: EventViewCreateNestedManyWithoutEventInput
+}
+
+input EventListRelationFilter {
+  every: EventWhereInput
+  none: EventWhereInput
+  some: EventWhereInput
+}
+
+type EventMaxAggregate {
+  categoryId: Int
+  createdAt: DateTime
+  currency: String
+  description: String
+  endDate: DateTime
+  id: Int
+  imageUrl: String
+  isPremium: Boolean
+  location: String
+  maxAttendees: Int
+  price: Decimal
+  startDate: DateTime
+  status: EventStatus
+  title: String
+  updatedAt: DateTime
+  userId: Int
+}
+
+input EventMaxAggregateInput {
+  categoryId: Boolean
+  createdAt: Boolean
+  currency: Boolean
+  description: Boolean
+  endDate: Boolean
+  id: Boolean
+  imageUrl: Boolean
+  isPremium: Boolean
+  location: Boolean
+  maxAttendees: Boolean
+  price: Boolean
+  startDate: Boolean
+  status: Boolean
+  title: Boolean
+  updatedAt: Boolean
+  userId: Boolean
+}
+
+type EventMinAggregate {
+  categoryId: Int
+  createdAt: DateTime
+  currency: String
+  description: String
+  endDate: DateTime
+  id: Int
+  imageUrl: String
+  isPremium: Boolean
+  location: String
+  maxAttendees: Int
+  price: Decimal
+  startDate: DateTime
+  status: EventStatus
+  title: String
+  updatedAt: DateTime
+  userId: Int
+}
+
+input EventMinAggregateInput {
+  categoryId: Boolean
+  createdAt: Boolean
+  currency: Boolean
+  description: Boolean
+  endDate: Boolean
+  id: Boolean
+  imageUrl: Boolean
+  isPremium: Boolean
+  location: Boolean
+  maxAttendees: Boolean
+  price: Boolean
+  startDate: Boolean
+  status: Boolean
+  title: Boolean
+  updatedAt: Boolean
+  userId: Boolean
+}
+
+input EventOrderByRelationAggregateInput {
+  _count: SortOrder
+}
+
+enum EventOrderByRelevanceFieldEnum {
+  currency
+  description
+  imageUrl
+  location
+  title
+}
+
+input EventOrderByRelevanceInput {
+  fields: [EventOrderByRelevanceFieldEnum!]!
+  search: String!
+  sort: SortOrder!
+}
+
+input EventOrderByWithRelationInput {
+  _relevance: EventOrderByRelevanceInput
+  category: EventCategoryOrderByWithRelationInput
+  categoryId: SortOrderInput
+  createdAt: SortOrder
+  currency: SortOrder
+  description: SortOrderInput
+  endDate: SortOrderInput
+  id: SortOrder
+  imageUrl: SortOrderInput
+  isPremium: SortOrder
+  location: SortOrderInput
+  maxAttendees: SortOrderInput
+  premiumFeatures: EventPremiumFeatureOrderByRelationAggregateInput
+  price: SortOrderInput
+  startDate: SortOrder
+  status: SortOrder
+  title: SortOrder
+  updatedAt: SortOrder
+  user: UserOrderByWithRelationInput
+  userId: SortOrder
+  views: EventViewOrderByRelationAggregateInput
+}
+
+type EventPremiumFeature {
+  createdAt: DateTime!
+  event: Event!
+  eventId: Int!
+  feature: PremiumFeature!
+  featureId: Int!
+}
+
+input EventPremiumFeatureCreateManyEventInput {
+  createdAt: DateTime
+  featureId: Int!
+}
+
+input EventPremiumFeatureCreateManyEventInputEnvelope {
+  data: [EventPremiumFeatureCreateManyEventInput!]!
+  skipDuplicates: Boolean
+}
+
+input EventPremiumFeatureCreateManyFeatureInput {
+  createdAt: DateTime
+  eventId: Int!
+}
+
+input EventPremiumFeatureCreateManyFeatureInputEnvelope {
+  data: [EventPremiumFeatureCreateManyFeatureInput!]!
+  skipDuplicates: Boolean
+}
+
+input EventPremiumFeatureCreateNestedManyWithoutEventInput {
+  connect: [EventPremiumFeatureWhereUniqueInput!]
+  connectOrCreate: [EventPremiumFeatureCreateOrConnectWithoutEventInput!]
+  create: [EventPremiumFeatureCreateWithoutEventInput!]
+  createMany: EventPremiumFeatureCreateManyEventInputEnvelope
+}
+
+input EventPremiumFeatureCreateNestedManyWithoutFeatureInput {
+  connect: [EventPremiumFeatureWhereUniqueInput!]
+  connectOrCreate: [EventPremiumFeatureCreateOrConnectWithoutFeatureInput!]
+  create: [EventPremiumFeatureCreateWithoutFeatureInput!]
+  createMany: EventPremiumFeatureCreateManyFeatureInputEnvelope
+}
+
+input EventPremiumFeatureCreateOrConnectWithoutEventInput {
+  create: EventPremiumFeatureCreateWithoutEventInput!
+  where: EventPremiumFeatureWhereUniqueInput!
+}
+
+input EventPremiumFeatureCreateOrConnectWithoutFeatureInput {
+  create: EventPremiumFeatureCreateWithoutFeatureInput!
+  where: EventPremiumFeatureWhereUniqueInput!
+}
+
+input EventPremiumFeatureCreateWithoutEventInput {
+  createdAt: DateTime
+  feature: PremiumFeatureCreateNestedOneWithoutEventFeaturesInput!
+}
+
+input EventPremiumFeatureCreateWithoutFeatureInput {
+  createdAt: DateTime
+  event: EventCreateNestedOneWithoutPremiumFeaturesInput!
+}
+
+input EventPremiumFeatureEventIdFeatureIdCompoundUniqueInput {
+  eventId: Int!
+  featureId: Int!
+}
+
+input EventPremiumFeatureListRelationFilter {
+  every: EventPremiumFeatureWhereInput
+  none: EventPremiumFeatureWhereInput
+  some: EventPremiumFeatureWhereInput
+}
+
+input EventPremiumFeatureOrderByRelationAggregateInput {
+  _count: SortOrder
+}
+
+input EventPremiumFeatureScalarWhereInput {
+  AND: [EventPremiumFeatureScalarWhereInput!]
+  NOT: [EventPremiumFeatureScalarWhereInput!]
+  OR: [EventPremiumFeatureScalarWhereInput!]
+  createdAt: DateTimeFilter
+  eventId: IntFilter
+  featureId: IntFilter
+}
+
+input EventPremiumFeatureUpdateManyMutationInput {
+  createdAt: DateTimeFieldUpdateOperationsInput
+}
+
+input EventPremiumFeatureUpdateManyWithWhereWithoutEventInput {
+  data: EventPremiumFeatureUpdateManyMutationInput!
+  where: EventPremiumFeatureScalarWhereInput!
+}
+
+input EventPremiumFeatureUpdateManyWithWhereWithoutFeatureInput {
+  data: EventPremiumFeatureUpdateManyMutationInput!
+  where: EventPremiumFeatureScalarWhereInput!
+}
+
+input EventPremiumFeatureUpdateManyWithoutEventNestedInput {
+  connect: [EventPremiumFeatureWhereUniqueInput!]
+  connectOrCreate: [EventPremiumFeatureCreateOrConnectWithoutEventInput!]
+  create: [EventPremiumFeatureCreateWithoutEventInput!]
+  createMany: EventPremiumFeatureCreateManyEventInputEnvelope
+  delete: [EventPremiumFeatureWhereUniqueInput!]
+  deleteMany: [EventPremiumFeatureScalarWhereInput!]
+  disconnect: [EventPremiumFeatureWhereUniqueInput!]
+  set: [EventPremiumFeatureWhereUniqueInput!]
+  update: [EventPremiumFeatureUpdateWithWhereUniqueWithoutEventInput!]
+  updateMany: [EventPremiumFeatureUpdateManyWithWhereWithoutEventInput!]
+  upsert: [EventPremiumFeatureUpsertWithWhereUniqueWithoutEventInput!]
+}
+
+input EventPremiumFeatureUpdateManyWithoutFeatureNestedInput {
+  connect: [EventPremiumFeatureWhereUniqueInput!]
+  connectOrCreate: [EventPremiumFeatureCreateOrConnectWithoutFeatureInput!]
+  create: [EventPremiumFeatureCreateWithoutFeatureInput!]
+  createMany: EventPremiumFeatureCreateManyFeatureInputEnvelope
+  delete: [EventPremiumFeatureWhereUniqueInput!]
+  deleteMany: [EventPremiumFeatureScalarWhereInput!]
+  disconnect: [EventPremiumFeatureWhereUniqueInput!]
+  set: [EventPremiumFeatureWhereUniqueInput!]
+  update: [EventPremiumFeatureUpdateWithWhereUniqueWithoutFeatureInput!]
+  updateMany: [EventPremiumFeatureUpdateManyWithWhereWithoutFeatureInput!]
+  upsert: [EventPremiumFeatureUpsertWithWhereUniqueWithoutFeatureInput!]
+}
+
+input EventPremiumFeatureUpdateWithWhereUniqueWithoutEventInput {
+  data: EventPremiumFeatureUpdateWithoutEventInput!
+  where: EventPremiumFeatureWhereUniqueInput!
+}
+
+input EventPremiumFeatureUpdateWithWhereUniqueWithoutFeatureInput {
+  data: EventPremiumFeatureUpdateWithoutFeatureInput!
+  where: EventPremiumFeatureWhereUniqueInput!
+}
+
+input EventPremiumFeatureUpdateWithoutEventInput {
+  createdAt: DateTimeFieldUpdateOperationsInput
+  feature: PremiumFeatureUpdateOneRequiredWithoutEventFeaturesNestedInput
+}
+
+input EventPremiumFeatureUpdateWithoutFeatureInput {
+  createdAt: DateTimeFieldUpdateOperationsInput
+  event: EventUpdateOneRequiredWithoutPremiumFeaturesNestedInput
+}
+
+input EventPremiumFeatureUpsertWithWhereUniqueWithoutEventInput {
+  create: EventPremiumFeatureCreateWithoutEventInput!
+  update: EventPremiumFeatureUpdateWithoutEventInput!
+  where: EventPremiumFeatureWhereUniqueInput!
+}
+
+input EventPremiumFeatureUpsertWithWhereUniqueWithoutFeatureInput {
+  create: EventPremiumFeatureCreateWithoutFeatureInput!
+  update: EventPremiumFeatureUpdateWithoutFeatureInput!
+  where: EventPremiumFeatureWhereUniqueInput!
+}
+
+input EventPremiumFeatureWhereInput {
+  AND: [EventPremiumFeatureWhereInput!]
+  NOT: [EventPremiumFeatureWhereInput!]
+  OR: [EventPremiumFeatureWhereInput!]
+  createdAt: DateTimeFilter
+  event: EventScalarRelationFilter
+  eventId: IntFilter
+  feature: PremiumFeatureScalarRelationFilter
+  featureId: IntFilter
+}
+
+input EventPremiumFeatureWhereUniqueInput {
+  AND: [EventPremiumFeatureWhereInput!]
+  NOT: [EventPremiumFeatureWhereInput!]
+  OR: [EventPremiumFeatureWhereInput!]
+  createdAt: DateTimeFilter
+  event: EventScalarRelationFilter
+  eventId: IntFilter
+  eventId_featureId: EventPremiumFeatureEventIdFeatureIdCompoundUniqueInput
+  feature: PremiumFeatureScalarRelationFilter
+  featureId: IntFilter
+}
+
+enum EventScalarFieldEnum {
+  categoryId
+  createdAt
+  currency
+  description
+  endDate
+  id
+  imageUrl
+  isPremium
+  location
+  maxAttendees
+  price
+  startDate
+  status
+  title
+  updatedAt
+  userId
+}
+
+input EventScalarRelationFilter {
+  is: EventWhereInput
+  isNot: EventWhereInput
+}
+
+input EventScalarWhereInput {
+  AND: [EventScalarWhereInput!]
+  NOT: [EventScalarWhereInput!]
+  OR: [EventScalarWhereInput!]
+  categoryId: IntNullableFilter
+  createdAt: DateTimeFilter
+  currency: StringFilter
+  description: StringNullableFilter
+  endDate: DateTimeNullableFilter
+  id: IntFilter
+  imageUrl: StringNullableFilter
+  isPremium: BoolFilter
+  location: StringNullableFilter
+  maxAttendees: IntNullableFilter
+  price: DecimalNullableFilter
+  startDate: DateTimeFilter
+  status: EnumEventStatusFilter
+  title: StringFilter
+  updatedAt: DateTimeFilter
+  userId: IntFilter
+}
+
+enum EventStatus {
+  cancelled
+  completed
+  draft
+  published
+}
+
+type EventSumAggregate {
+  categoryId: Int
+  id: Int
+  maxAttendees: Int
+  price: Decimal
+  userId: Int
+}
+
+input EventSumAggregateInput {
+  categoryId: Boolean
+  id: Boolean
+  maxAttendees: Boolean
+  price: Boolean
+  userId: Boolean
+}
+
+input EventUpdateInput {
+  category: EventCategoryUpdateOneWithoutEventsNestedInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  currency: StringFieldUpdateOperationsInput
+  description: NullableStringFieldUpdateOperationsInput
+  endDate: NullableDateTimeFieldUpdateOperationsInput
+  imageUrl: NullableStringFieldUpdateOperationsInput
+  isPremium: BoolFieldUpdateOperationsInput
+  location: NullableStringFieldUpdateOperationsInput
+  maxAttendees: NullableIntFieldUpdateOperationsInput
+  premiumFeatures: EventPremiumFeatureUpdateManyWithoutEventNestedInput
+  price: NullableDecimalFieldUpdateOperationsInput
+  startDate: DateTimeFieldUpdateOperationsInput
+  status: EnumEventStatusFieldUpdateOperationsInput
+  title: StringFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+  user: UserUpdateOneRequiredWithoutEventsNestedInput
+  views: EventViewUpdateManyWithoutEventNestedInput
+}
+
+input EventUpdateManyMutationInput {
+  createdAt: DateTimeFieldUpdateOperationsInput
+  currency: StringFieldUpdateOperationsInput
+  description: NullableStringFieldUpdateOperationsInput
+  endDate: NullableDateTimeFieldUpdateOperationsInput
+  imageUrl: NullableStringFieldUpdateOperationsInput
+  isPremium: BoolFieldUpdateOperationsInput
+  location: NullableStringFieldUpdateOperationsInput
+  maxAttendees: NullableIntFieldUpdateOperationsInput
+  price: NullableDecimalFieldUpdateOperationsInput
+  startDate: DateTimeFieldUpdateOperationsInput
+  status: EnumEventStatusFieldUpdateOperationsInput
+  title: StringFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+}
+
+input EventUpdateManyWithWhereWithoutUserInput {
+  data: EventUpdateManyMutationInput!
+  where: EventScalarWhereInput!
+}
+
+input EventUpdateManyWithoutUserNestedInput {
+  connect: [EventWhereUniqueInput!]
+  connectOrCreate: [EventCreateOrConnectWithoutUserInput!]
+  create: [EventCreateWithoutUserInput!]
+  createMany: EventCreateManyUserInputEnvelope
+  delete: [EventWhereUniqueInput!]
+  deleteMany: [EventScalarWhereInput!]
+  disconnect: [EventWhereUniqueInput!]
+  set: [EventWhereUniqueInput!]
+  update: [EventUpdateWithWhereUniqueWithoutUserInput!]
+  updateMany: [EventUpdateManyWithWhereWithoutUserInput!]
+  upsert: [EventUpsertWithWhereUniqueWithoutUserInput!]
+}
+
+input EventUpdateOneRequiredWithoutPremiumFeaturesNestedInput {
+  connect: EventWhereUniqueInput
+  connectOrCreate: EventCreateOrConnectWithoutPremiumFeaturesInput
+  create: EventCreateWithoutPremiumFeaturesInput
+  update: EventUpdateToOneWithWhereWithoutPremiumFeaturesInput
+  upsert: EventUpsertWithoutPremiumFeaturesInput
+}
+
+input EventUpdateToOneWithWhereWithoutPremiumFeaturesInput {
+  data: EventUpdateWithoutPremiumFeaturesInput!
+  where: EventWhereInput
+}
+
+input EventUpdateWithWhereUniqueWithoutUserInput {
+  data: EventUpdateWithoutUserInput!
+  where: EventWhereUniqueInput!
+}
+
+input EventUpdateWithoutPremiumFeaturesInput {
+  category: EventCategoryUpdateOneWithoutEventsNestedInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  currency: StringFieldUpdateOperationsInput
+  description: NullableStringFieldUpdateOperationsInput
+  endDate: NullableDateTimeFieldUpdateOperationsInput
+  imageUrl: NullableStringFieldUpdateOperationsInput
+  isPremium: BoolFieldUpdateOperationsInput
+  location: NullableStringFieldUpdateOperationsInput
+  maxAttendees: NullableIntFieldUpdateOperationsInput
+  price: NullableDecimalFieldUpdateOperationsInput
+  startDate: DateTimeFieldUpdateOperationsInput
+  status: EnumEventStatusFieldUpdateOperationsInput
+  title: StringFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+  user: UserUpdateOneRequiredWithoutEventsNestedInput
+  views: EventViewUpdateManyWithoutEventNestedInput
+}
+
+input EventUpdateWithoutUserInput {
+  category: EventCategoryUpdateOneWithoutEventsNestedInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  currency: StringFieldUpdateOperationsInput
+  description: NullableStringFieldUpdateOperationsInput
+  endDate: NullableDateTimeFieldUpdateOperationsInput
+  imageUrl: NullableStringFieldUpdateOperationsInput
+  isPremium: BoolFieldUpdateOperationsInput
+  location: NullableStringFieldUpdateOperationsInput
+  maxAttendees: NullableIntFieldUpdateOperationsInput
+  premiumFeatures: EventPremiumFeatureUpdateManyWithoutEventNestedInput
+  price: NullableDecimalFieldUpdateOperationsInput
+  startDate: DateTimeFieldUpdateOperationsInput
+  status: EnumEventStatusFieldUpdateOperationsInput
+  title: StringFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+  views: EventViewUpdateManyWithoutEventNestedInput
+}
+
+input EventUpsertWithWhereUniqueWithoutUserInput {
+  create: EventCreateWithoutUserInput!
+  update: EventUpdateWithoutUserInput!
+  where: EventWhereUniqueInput!
+}
+
+input EventUpsertWithoutPremiumFeaturesInput {
+  create: EventCreateWithoutPremiumFeaturesInput!
+  update: EventUpdateWithoutPremiumFeaturesInput!
+  where: EventWhereInput
+}
+
+type EventView {
+  createdAt: DateTime!
+  event: Event!
+  eventId: Int!
+  id: ID!
+  ipAddress: String
+  sessionId: String!
+  userAgent: String
+}
+
+input EventViewCreateManyEventInput {
+  createdAt: DateTime
+  id: Int
+  ipAddress: String
+  sessionId: String!
+  userAgent: String
+}
+
+input EventViewCreateManyEventInputEnvelope {
+  data: [EventViewCreateManyEventInput!]!
+  skipDuplicates: Boolean
+}
+
+input EventViewCreateNestedManyWithoutEventInput {
+  connect: [EventViewWhereUniqueInput!]
+  connectOrCreate: [EventViewCreateOrConnectWithoutEventInput!]
+  create: [EventViewCreateWithoutEventInput!]
+  createMany: EventViewCreateManyEventInputEnvelope
+}
+
+input EventViewCreateOrConnectWithoutEventInput {
+  create: EventViewCreateWithoutEventInput!
+  where: EventViewWhereUniqueInput!
+}
+
+input EventViewCreateWithoutEventInput {
+  createdAt: DateTime
+  ipAddress: String
+  sessionId: String!
+  userAgent: String
+}
+
+input EventViewListRelationFilter {
+  every: EventViewWhereInput
+  none: EventViewWhereInput
+  some: EventViewWhereInput
+}
+
+input EventViewOrderByRelationAggregateInput {
+  _count: SortOrder
+}
+
+input EventViewScalarWhereInput {
+  AND: [EventViewScalarWhereInput!]
+  NOT: [EventViewScalarWhereInput!]
+  OR: [EventViewScalarWhereInput!]
+  createdAt: DateTimeFilter
+  eventId: IntFilter
+  id: IntFilter
+  ipAddress: StringNullableFilter
+  sessionId: StringFilter
+  userAgent: StringNullableFilter
+}
+
+input EventViewUpdateManyMutationInput {
+  createdAt: DateTimeFieldUpdateOperationsInput
+  ipAddress: NullableStringFieldUpdateOperationsInput
+  sessionId: StringFieldUpdateOperationsInput
+  userAgent: NullableStringFieldUpdateOperationsInput
+}
+
+input EventViewUpdateManyWithWhereWithoutEventInput {
+  data: EventViewUpdateManyMutationInput!
+  where: EventViewScalarWhereInput!
+}
+
+input EventViewUpdateManyWithoutEventNestedInput {
+  connect: [EventViewWhereUniqueInput!]
+  connectOrCreate: [EventViewCreateOrConnectWithoutEventInput!]
+  create: [EventViewCreateWithoutEventInput!]
+  createMany: EventViewCreateManyEventInputEnvelope
+  delete: [EventViewWhereUniqueInput!]
+  deleteMany: [EventViewScalarWhereInput!]
+  disconnect: [EventViewWhereUniqueInput!]
+  set: [EventViewWhereUniqueInput!]
+  update: [EventViewUpdateWithWhereUniqueWithoutEventInput!]
+  updateMany: [EventViewUpdateManyWithWhereWithoutEventInput!]
+  upsert: [EventViewUpsertWithWhereUniqueWithoutEventInput!]
+}
+
+input EventViewUpdateWithWhereUniqueWithoutEventInput {
+  data: EventViewUpdateWithoutEventInput!
+  where: EventViewWhereUniqueInput!
+}
+
+input EventViewUpdateWithoutEventInput {
+  createdAt: DateTimeFieldUpdateOperationsInput
+  ipAddress: NullableStringFieldUpdateOperationsInput
+  sessionId: StringFieldUpdateOperationsInput
+  userAgent: NullableStringFieldUpdateOperationsInput
+}
+
+input EventViewUpsertWithWhereUniqueWithoutEventInput {
+  create: EventViewCreateWithoutEventInput!
+  update: EventViewUpdateWithoutEventInput!
+  where: EventViewWhereUniqueInput!
+}
+
+input EventViewWhereInput {
+  AND: [EventViewWhereInput!]
+  NOT: [EventViewWhereInput!]
+  OR: [EventViewWhereInput!]
+  createdAt: DateTimeFilter
+  event: EventScalarRelationFilter
+  eventId: IntFilter
+  id: IntFilter
+  ipAddress: StringNullableFilter
+  sessionId: StringFilter
+  userAgent: StringNullableFilter
+}
+
+input EventViewWhereUniqueInput {
+  AND: [EventViewWhereInput!]
+  NOT: [EventViewWhereInput!]
+  OR: [EventViewWhereInput!]
+  createdAt: DateTimeFilter
+  event: EventScalarRelationFilter
+  eventId: IntFilter
+  id: Int
+  ipAddress: StringNullableFilter
+  sessionId: StringFilter
+  userAgent: StringNullableFilter
+}
+
+input EventWhereInput {
+  AND: [EventWhereInput!]
+  NOT: [EventWhereInput!]
+  OR: [EventWhereInput!]
+  category: EventCategoryNullableScalarRelationFilter
+  categoryId: IntNullableFilter
+  createdAt: DateTimeFilter
+  currency: StringFilter
+  description: StringNullableFilter
+  endDate: DateTimeNullableFilter
+  id: IntFilter
+  imageUrl: StringNullableFilter
+  isPremium: BoolFilter
+  location: StringNullableFilter
+  maxAttendees: IntNullableFilter
+  premiumFeatures: EventPremiumFeatureListRelationFilter
+  price: DecimalNullableFilter
+  startDate: DateTimeFilter
+  status: EnumEventStatusFilter
+  title: StringFilter
+  updatedAt: DateTimeFilter
+  user: UserScalarRelationFilter
+  userId: IntFilter
+  views: EventViewListRelationFilter
+}
+
+input EventWhereUniqueInput {
+  AND: [EventWhereInput!]
+  NOT: [EventWhereInput!]
+  OR: [EventWhereInput!]
+  category: EventCategoryNullableScalarRelationFilter
+  categoryId: IntNullableFilter
+  createdAt: DateTimeFilter
+  currency: StringFilter
+  description: StringNullableFilter
+  endDate: DateTimeNullableFilter
+  id: Int
+  imageUrl: StringNullableFilter
+  isPremium: BoolFilter
+  location: StringNullableFilter
+  maxAttendees: IntNullableFilter
+  premiumFeatures: EventPremiumFeatureListRelationFilter
+  price: DecimalNullableFilter
+  startDate: DateTimeFilter
+  status: EnumEventStatusFilter
+  title: StringFilter
+  updatedAt: DateTimeFilter
+  user: UserScalarRelationFilter
+  userId: IntFilter
+  views: EventViewListRelationFilter
+}
+
+input FloatNullableFilter {
+  equals: Float
+  gt: Float
+  gte: Float
+  in: [Float!]
+  lt: Float
+  lte: Float
+  not: NestedFloatNullableFilter
+  notIn: [Float!]
+}
+
+type ImageAnalysis {
+  aiService: AIService!
+  analysisType: AnalysisType!
+  confidence: Float
+  createdAt: DateTime!
+  detectedObjects: JSON
+  errorMessage: String
+  extractedText: String
+  file: UploadedFile!
+  fileId: Int!
+  id: ID!
+  processingTime: Int
+  requestData: JSON
+  responseData: JSON
+  status: AnalysisStatus!
+  updatedAt: DateTime!
+  user: User!
+  userId: Int!
+}
+
+input ImageAnalysisCreateManyFileInput {
+  aiService: AIService
+  analysisType: AnalysisType
+  confidence: Float
+  createdAt: DateTime
+  detectedObjects: JSON
+  errorMessage: String
+  extractedText: String
+  id: Int
+  processingTime: Int
+  requestData: JSON
+  responseData: JSON
+  status: AnalysisStatus
+  updatedAt: DateTime
+  userId: Int!
+}
+
+input ImageAnalysisCreateManyFileInputEnvelope {
+  data: [ImageAnalysisCreateManyFileInput!]!
+  skipDuplicates: Boolean
+}
+
+input ImageAnalysisCreateManyUserInput {
+  aiService: AIService
+  analysisType: AnalysisType
+  confidence: Float
+  createdAt: DateTime
+  detectedObjects: JSON
+  errorMessage: String
+  extractedText: String
+  fileId: Int!
+  id: Int
+  processingTime: Int
+  requestData: JSON
+  responseData: JSON
+  status: AnalysisStatus
+  updatedAt: DateTime
+}
+
+input ImageAnalysisCreateManyUserInputEnvelope {
+  data: [ImageAnalysisCreateManyUserInput!]!
+  skipDuplicates: Boolean
+}
+
+input ImageAnalysisCreateNestedManyWithoutFileInput {
+  connect: [ImageAnalysisWhereUniqueInput!]
+  connectOrCreate: [ImageAnalysisCreateOrConnectWithoutFileInput!]
+  create: [ImageAnalysisCreateWithoutFileInput!]
+  createMany: ImageAnalysisCreateManyFileInputEnvelope
+}
+
+input ImageAnalysisCreateNestedManyWithoutUserInput {
+  connect: [ImageAnalysisWhereUniqueInput!]
+  connectOrCreate: [ImageAnalysisCreateOrConnectWithoutUserInput!]
+  create: [ImageAnalysisCreateWithoutUserInput!]
+  createMany: ImageAnalysisCreateManyUserInputEnvelope
+}
+
+input ImageAnalysisCreateOrConnectWithoutFileInput {
+  create: ImageAnalysisCreateWithoutFileInput!
+  where: ImageAnalysisWhereUniqueInput!
+}
+
+input ImageAnalysisCreateOrConnectWithoutUserInput {
+  create: ImageAnalysisCreateWithoutUserInput!
+  where: ImageAnalysisWhereUniqueInput!
+}
+
+input ImageAnalysisCreateWithoutFileInput {
+  aiService: AIService
+  analysisType: AnalysisType
+  confidence: Float
+  createdAt: DateTime
+  detectedObjects: JSON
+  errorMessage: String
+  extractedText: String
+  processingTime: Int
+  requestData: JSON
+  responseData: JSON
+  status: AnalysisStatus
+  updatedAt: DateTime
+  user: UserCreateNestedOneWithoutImageAnalysesInput!
+}
+
+input ImageAnalysisCreateWithoutUserInput {
+  aiService: AIService
+  analysisType: AnalysisType
+  confidence: Float
+  createdAt: DateTime
+  detectedObjects: JSON
+  errorMessage: String
+  extractedText: String
+  file: UploadedFileCreateNestedOneWithoutAnalysesInput!
+  processingTime: Int
+  requestData: JSON
+  responseData: JSON
+  status: AnalysisStatus
+  updatedAt: DateTime
+}
+
+input ImageAnalysisListRelationFilter {
+  every: ImageAnalysisWhereInput
+  none: ImageAnalysisWhereInput
+  some: ImageAnalysisWhereInput
+}
+
+input ImageAnalysisOrderByRelationAggregateInput {
+  _count: SortOrder
+}
+
+input ImageAnalysisScalarWhereInput {
+  AND: [ImageAnalysisScalarWhereInput!]
+  NOT: [ImageAnalysisScalarWhereInput!]
+  OR: [ImageAnalysisScalarWhereInput!]
+  aiService: EnumAIServiceFilter
+  analysisType: EnumAnalysisTypeFilter
+  confidence: FloatNullableFilter
+  createdAt: DateTimeFilter
+  detectedObjects: JsonNullableFilter
+  errorMessage: StringNullableFilter
+  extractedText: StringNullableFilter
+  fileId: IntFilter
+  id: IntFilter
+  processingTime: IntNullableFilter
+  requestData: JsonNullableFilter
+  responseData: JsonNullableFilter
+  status: EnumAnalysisStatusFilter
+  updatedAt: DateTimeFilter
+  userId: IntFilter
+}
+
+input ImageAnalysisUpdateManyMutationInput {
+  aiService: EnumAIServiceFieldUpdateOperationsInput
+  analysisType: EnumAnalysisTypeFieldUpdateOperationsInput
+  confidence: NullableFloatFieldUpdateOperationsInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  detectedObjects: JSON
+  errorMessage: NullableStringFieldUpdateOperationsInput
+  extractedText: NullableStringFieldUpdateOperationsInput
+  processingTime: NullableIntFieldUpdateOperationsInput
+  requestData: JSON
+  responseData: JSON
+  status: EnumAnalysisStatusFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+}
+
+input ImageAnalysisUpdateManyWithWhereWithoutFileInput {
+  data: ImageAnalysisUpdateManyMutationInput!
+  where: ImageAnalysisScalarWhereInput!
+}
+
+input ImageAnalysisUpdateManyWithWhereWithoutUserInput {
+  data: ImageAnalysisUpdateManyMutationInput!
+  where: ImageAnalysisScalarWhereInput!
+}
+
+input ImageAnalysisUpdateManyWithoutFileNestedInput {
+  connect: [ImageAnalysisWhereUniqueInput!]
+  connectOrCreate: [ImageAnalysisCreateOrConnectWithoutFileInput!]
+  create: [ImageAnalysisCreateWithoutFileInput!]
+  createMany: ImageAnalysisCreateManyFileInputEnvelope
+  delete: [ImageAnalysisWhereUniqueInput!]
+  deleteMany: [ImageAnalysisScalarWhereInput!]
+  disconnect: [ImageAnalysisWhereUniqueInput!]
+  set: [ImageAnalysisWhereUniqueInput!]
+  update: [ImageAnalysisUpdateWithWhereUniqueWithoutFileInput!]
+  updateMany: [ImageAnalysisUpdateManyWithWhereWithoutFileInput!]
+  upsert: [ImageAnalysisUpsertWithWhereUniqueWithoutFileInput!]
+}
+
+input ImageAnalysisUpdateManyWithoutUserNestedInput {
+  connect: [ImageAnalysisWhereUniqueInput!]
+  connectOrCreate: [ImageAnalysisCreateOrConnectWithoutUserInput!]
+  create: [ImageAnalysisCreateWithoutUserInput!]
+  createMany: ImageAnalysisCreateManyUserInputEnvelope
+  delete: [ImageAnalysisWhereUniqueInput!]
+  deleteMany: [ImageAnalysisScalarWhereInput!]
+  disconnect: [ImageAnalysisWhereUniqueInput!]
+  set: [ImageAnalysisWhereUniqueInput!]
+  update: [ImageAnalysisUpdateWithWhereUniqueWithoutUserInput!]
+  updateMany: [ImageAnalysisUpdateManyWithWhereWithoutUserInput!]
+  upsert: [ImageAnalysisUpsertWithWhereUniqueWithoutUserInput!]
+}
+
+input ImageAnalysisUpdateWithWhereUniqueWithoutFileInput {
+  data: ImageAnalysisUpdateWithoutFileInput!
+  where: ImageAnalysisWhereUniqueInput!
+}
+
+input ImageAnalysisUpdateWithWhereUniqueWithoutUserInput {
+  data: ImageAnalysisUpdateWithoutUserInput!
+  where: ImageAnalysisWhereUniqueInput!
+}
+
+input ImageAnalysisUpdateWithoutFileInput {
+  aiService: EnumAIServiceFieldUpdateOperationsInput
+  analysisType: EnumAnalysisTypeFieldUpdateOperationsInput
+  confidence: NullableFloatFieldUpdateOperationsInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  detectedObjects: JSON
+  errorMessage: NullableStringFieldUpdateOperationsInput
+  extractedText: NullableStringFieldUpdateOperationsInput
+  processingTime: NullableIntFieldUpdateOperationsInput
+  requestData: JSON
+  responseData: JSON
+  status: EnumAnalysisStatusFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+  user: UserUpdateOneRequiredWithoutImageAnalysesNestedInput
+}
+
+input ImageAnalysisUpdateWithoutUserInput {
+  aiService: EnumAIServiceFieldUpdateOperationsInput
+  analysisType: EnumAnalysisTypeFieldUpdateOperationsInput
+  confidence: NullableFloatFieldUpdateOperationsInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  detectedObjects: JSON
+  errorMessage: NullableStringFieldUpdateOperationsInput
+  extractedText: NullableStringFieldUpdateOperationsInput
+  file: UploadedFileUpdateOneRequiredWithoutAnalysesNestedInput
+  processingTime: NullableIntFieldUpdateOperationsInput
+  requestData: JSON
+  responseData: JSON
+  status: EnumAnalysisStatusFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+}
+
+input ImageAnalysisUpsertWithWhereUniqueWithoutFileInput {
+  create: ImageAnalysisCreateWithoutFileInput!
+  update: ImageAnalysisUpdateWithoutFileInput!
+  where: ImageAnalysisWhereUniqueInput!
+}
+
+input ImageAnalysisUpsertWithWhereUniqueWithoutUserInput {
+  create: ImageAnalysisCreateWithoutUserInput!
+  update: ImageAnalysisUpdateWithoutUserInput!
+  where: ImageAnalysisWhereUniqueInput!
+}
+
+input ImageAnalysisWhereInput {
+  AND: [ImageAnalysisWhereInput!]
+  NOT: [ImageAnalysisWhereInput!]
+  OR: [ImageAnalysisWhereInput!]
+  aiService: EnumAIServiceFilter
+  analysisType: EnumAnalysisTypeFilter
+  confidence: FloatNullableFilter
+  createdAt: DateTimeFilter
+  detectedObjects: JsonNullableFilter
+  errorMessage: StringNullableFilter
+  extractedText: StringNullableFilter
+  file: UploadedFileScalarRelationFilter
+  fileId: IntFilter
+  id: IntFilter
+  processingTime: IntNullableFilter
+  requestData: JsonNullableFilter
+  responseData: JsonNullableFilter
+  status: EnumAnalysisStatusFilter
+  updatedAt: DateTimeFilter
+  user: UserScalarRelationFilter
+  userId: IntFilter
+}
+
+input ImageAnalysisWhereUniqueInput {
+  AND: [ImageAnalysisWhereInput!]
+  NOT: [ImageAnalysisWhereInput!]
+  OR: [ImageAnalysisWhereInput!]
+  aiService: EnumAIServiceFilter
+  analysisType: EnumAnalysisTypeFilter
+  confidence: FloatNullableFilter
+  createdAt: DateTimeFilter
+  detectedObjects: JsonNullableFilter
+  errorMessage: StringNullableFilter
+  extractedText: StringNullableFilter
+  file: UploadedFileScalarRelationFilter
+  fileId: IntFilter
+  id: Int
+  processingTime: IntNullableFilter
+  requestData: JsonNullableFilter
+  responseData: JsonNullableFilter
+  status: EnumAnalysisStatusFilter
+  updatedAt: DateTimeFilter
+  user: UserScalarRelationFilter
+  userId: IntFilter
+}
+
+input IntFieldUpdateOperationsInput {
+  decrement: Int
+  divide: Int
+  increment: Int
+  multiply: Int
+  set: Int
+}
+
+input IntFilter {
+  equals: Int
+  gt: Int
+  gte: Int
+  in: [Int!]
+  lt: Int
+  lte: Int
+  not: NestedIntFilter
+  notIn: [Int!]
+}
+
+input IntNullableFilter {
+  equals: Int
+  gt: Int
+  gte: Int
+  in: [Int!]
+  lt: Int
+  lte: Int
+  not: NestedIntNullableFilter
+  notIn: [Int!]
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
+
+input JsonNullableFilter {
+  array_contains: JSON
+  array_ends_with: JSON
+  array_starts_with: JSON
+  equals: JSON
+  gt: JSON
+  gte: JSON
+  lt: JSON
+  lte: JSON
+  mode: QueryMode
+  not: JSON
+  path: String
+  string_contains: String
+  string_ends_with: String
+  string_starts_with: String
+}
+
+type LoginResponse {
+  accessToken: String!
+  refreshToken: String!
+  user: User!
+}
+
+type Mutation {
+  createEvent(data: EventCreateInput!): Event
+  deleteEvent(where: EventWhereUniqueInput!): Event
+  instagramLogin(code: String!, state: String): LoginResponse!
+  logout: Boolean!
+  refreshToken(refreshToken: String!): LoginResponse!
+  updateEvent(data: EventUpdateInput!, where: EventWhereUniqueInput!): Event
+}
+
+input NestedBoolFilter {
+  equals: Boolean
+  not: NestedBoolFilter
+}
+
+input NestedDateTimeFilter {
+  equals: DateTime
+  gt: DateTime
+  gte: DateTime
+  in: [DateTime!]
+  lt: DateTime
+  lte: DateTime
+  not: NestedDateTimeFilter
+  notIn: [DateTime!]
+}
+
+input NestedDateTimeNullableFilter {
+  equals: DateTime
+  gt: DateTime
+  gte: DateTime
+  in: [DateTime!]
+  lt: DateTime
+  lte: DateTime
+  not: NestedDateTimeNullableFilter
+  notIn: [DateTime!]
+}
+
+input NestedDecimalFilter {
+  equals: Decimal
+  gt: Decimal
+  gte: Decimal
+  in: [Decimal!]
+  lt: Decimal
+  lte: Decimal
+  not: NestedDecimalFilter
+  notIn: [Decimal!]
+}
+
+input NestedDecimalNullableFilter {
+  equals: Decimal
+  gt: Decimal
+  gte: Decimal
+  in: [Decimal!]
+  lt: Decimal
+  lte: Decimal
+  not: NestedDecimalNullableFilter
+  notIn: [Decimal!]
+}
+
+input NestedEnumAIServiceFilter {
+  equals: AIService
+  in: [AIService!]
+  not: NestedEnumAIServiceFilter
+  notIn: [AIService!]
+}
+
+input NestedEnumAnalysisStatusFilter {
+  equals: AnalysisStatus
+  in: [AnalysisStatus!]
+  not: NestedEnumAnalysisStatusFilter
+  notIn: [AnalysisStatus!]
+}
+
+input NestedEnumAnalysisTypeFilter {
+  equals: AnalysisType
+  in: [AnalysisType!]
+  not: NestedEnumAnalysisTypeFilter
+  notIn: [AnalysisType!]
+}
+
+input NestedEnumEventStatusFilter {
+  equals: EventStatus
+  in: [EventStatus!]
+  not: NestedEnumEventStatusFilter
+  notIn: [EventStatus!]
+}
+
+input NestedEnumPaymentStatusFilter {
+  equals: PaymentStatus
+  in: [PaymentStatus!]
+  not: NestedEnumPaymentStatusFilter
+  notIn: [PaymentStatus!]
+}
+
+input NestedEnumStatusFilter {
+  equals: Status
+  in: [Status!]
+  not: NestedEnumStatusFilter
+  notIn: [Status!]
+}
+
+input NestedEnumStorageTypeFilter {
+  equals: StorageType
+  in: [StorageType!]
+  not: NestedEnumStorageTypeFilter
+  notIn: [StorageType!]
+}
+
+input NestedFloatNullableFilter {
+  equals: Float
+  gt: Float
+  gte: Float
+  in: [Float!]
+  lt: Float
+  lte: Float
+  not: NestedFloatNullableFilter
+  notIn: [Float!]
+}
+
+input NestedIntFilter {
+  equals: Int
+  gt: Int
+  gte: Int
+  in: [Int!]
+  lt: Int
+  lte: Int
+  not: NestedIntFilter
+  notIn: [Int!]
+}
+
+input NestedIntNullableFilter {
+  equals: Int
+  gt: Int
+  gte: Int
+  in: [Int!]
+  lt: Int
+  lte: Int
+  not: NestedIntNullableFilter
+  notIn: [Int!]
+}
+
+input NestedStringFilter {
+  contains: String
+  endsWith: String
+  equals: String
+  gt: String
+  gte: String
+  in: [String!]
+  lt: String
+  lte: String
+  not: NestedStringFilter
+  notIn: [String!]
+  search: String
+  startsWith: String
+}
+
+input NestedStringNullableFilter {
+  contains: String
+  endsWith: String
+  equals: String
+  gt: String
+  gte: String
+  in: [String!]
+  lt: String
+  lte: String
+  not: NestedStringNullableFilter
+  notIn: [String!]
+  search: String
+  startsWith: String
+}
+
+input NullableDateTimeFieldUpdateOperationsInput {
+  set: DateTime
+}
+
+input NullableDecimalFieldUpdateOperationsInput {
+  decrement: Decimal
+  divide: Decimal
+  increment: Decimal
+  multiply: Decimal
+  set: Decimal
+}
+
+input NullableFloatFieldUpdateOperationsInput {
+  decrement: Float
+  divide: Float
+  increment: Float
+  multiply: Float
+  set: Float
+}
+
+input NullableIntFieldUpdateOperationsInput {
+  decrement: Int
+  divide: Int
+  increment: Int
+  multiply: Int
+  set: Int
+}
+
+input NullableStringFieldUpdateOperationsInput {
+  set: String
+}
+
+enum NullsOrder {
+  first
+  last
+}
+
+type Payment {
+  _count: PaymentCount!
+  amount: Decimal!
+  createdAt: DateTime!
+  currency: String!
+  description: String
+  id: ID!
+  items: [PaymentItem!]
+  metadata: JSON
+  paidAt: DateTime
+  paymentMethod: String
+  status: PaymentStatus!
+  stripeCustomerId: String
+  stripePaymentId: String!
+  updatedAt: DateTime!
+  user: User!
+  userId: Int!
+}
+
+type PaymentCount {
+  items: Int!
+}
+
+input PaymentCreateManyUserInput {
+  amount: Decimal!
+  createdAt: DateTime
+  currency: String
+  description: String
+  id: Int
+  metadata: JSON
+  paidAt: DateTime
+  paymentMethod: String
+  status: PaymentStatus
+  stripeCustomerId: String
+  stripePaymentId: String!
+  updatedAt: DateTime
+}
+
+input PaymentCreateManyUserInputEnvelope {
+  data: [PaymentCreateManyUserInput!]!
+  skipDuplicates: Boolean
+}
+
+input PaymentCreateNestedManyWithoutUserInput {
+  connect: [PaymentWhereUniqueInput!]
+  connectOrCreate: [PaymentCreateOrConnectWithoutUserInput!]
+  create: [PaymentCreateWithoutUserInput!]
+  createMany: PaymentCreateManyUserInputEnvelope
+}
+
+input PaymentCreateNestedOneWithoutItemsInput {
+  connect: PaymentWhereUniqueInput
+  connectOrCreate: PaymentCreateOrConnectWithoutItemsInput
+  create: PaymentCreateWithoutItemsInput
+}
+
+input PaymentCreateOrConnectWithoutItemsInput {
+  create: PaymentCreateWithoutItemsInput!
+  where: PaymentWhereUniqueInput!
+}
+
+input PaymentCreateOrConnectWithoutUserInput {
+  create: PaymentCreateWithoutUserInput!
+  where: PaymentWhereUniqueInput!
+}
+
+input PaymentCreateWithoutItemsInput {
+  amount: Decimal!
+  createdAt: DateTime
+  currency: String
+  description: String
+  metadata: JSON
+  paidAt: DateTime
+  paymentMethod: String
+  status: PaymentStatus
+  stripeCustomerId: String
+  stripePaymentId: String!
+  updatedAt: DateTime
+  user: UserCreateNestedOneWithoutPaymentsInput!
+}
+
+input PaymentCreateWithoutUserInput {
+  amount: Decimal!
+  createdAt: DateTime
+  currency: String
+  description: String
+  items: PaymentItemCreateNestedManyWithoutPaymentInput
+  metadata: JSON
+  paidAt: DateTime
+  paymentMethod: String
+  status: PaymentStatus
+  stripeCustomerId: String
+  stripePaymentId: String!
+  updatedAt: DateTime
+}
+
+type PaymentItem {
+  createdAt: DateTime!
+  feature: PremiumFeature!
+  featureId: Int!
+  id: ID!
+  payment: Payment!
+  paymentId: Int!
+  quantity: Int!
+  totalPrice: Decimal!
+  unitPrice: Decimal!
+}
+
+input PaymentItemCreateManyFeatureInput {
+  createdAt: DateTime
+  id: Int
+  paymentId: Int!
+  quantity: Int
+  totalPrice: Decimal!
+  unitPrice: Decimal!
+}
+
+input PaymentItemCreateManyFeatureInputEnvelope {
+  data: [PaymentItemCreateManyFeatureInput!]!
+  skipDuplicates: Boolean
+}
+
+input PaymentItemCreateManyPaymentInput {
+  createdAt: DateTime
+  featureId: Int!
+  id: Int
+  quantity: Int
+  totalPrice: Decimal!
+  unitPrice: Decimal!
+}
+
+input PaymentItemCreateManyPaymentInputEnvelope {
+  data: [PaymentItemCreateManyPaymentInput!]!
+  skipDuplicates: Boolean
+}
+
+input PaymentItemCreateNestedManyWithoutFeatureInput {
+  connect: [PaymentItemWhereUniqueInput!]
+  connectOrCreate: [PaymentItemCreateOrConnectWithoutFeatureInput!]
+  create: [PaymentItemCreateWithoutFeatureInput!]
+  createMany: PaymentItemCreateManyFeatureInputEnvelope
+}
+
+input PaymentItemCreateNestedManyWithoutPaymentInput {
+  connect: [PaymentItemWhereUniqueInput!]
+  connectOrCreate: [PaymentItemCreateOrConnectWithoutPaymentInput!]
+  create: [PaymentItemCreateWithoutPaymentInput!]
+  createMany: PaymentItemCreateManyPaymentInputEnvelope
+}
+
+input PaymentItemCreateOrConnectWithoutFeatureInput {
+  create: PaymentItemCreateWithoutFeatureInput!
+  where: PaymentItemWhereUniqueInput!
+}
+
+input PaymentItemCreateOrConnectWithoutPaymentInput {
+  create: PaymentItemCreateWithoutPaymentInput!
+  where: PaymentItemWhereUniqueInput!
+}
+
+input PaymentItemCreateWithoutFeatureInput {
+  createdAt: DateTime
+  payment: PaymentCreateNestedOneWithoutItemsInput!
+  quantity: Int
+  totalPrice: Decimal!
+  unitPrice: Decimal!
+}
+
+input PaymentItemCreateWithoutPaymentInput {
+  createdAt: DateTime
+  feature: PremiumFeatureCreateNestedOneWithoutPaymentItemsInput!
+  quantity: Int
+  totalPrice: Decimal!
+  unitPrice: Decimal!
+}
+
+input PaymentItemListRelationFilter {
+  every: PaymentItemWhereInput
+  none: PaymentItemWhereInput
+  some: PaymentItemWhereInput
+}
+
+input PaymentItemScalarWhereInput {
+  AND: [PaymentItemScalarWhereInput!]
+  NOT: [PaymentItemScalarWhereInput!]
+  OR: [PaymentItemScalarWhereInput!]
+  createdAt: DateTimeFilter
+  featureId: IntFilter
+  id: IntFilter
+  paymentId: IntFilter
+  quantity: IntFilter
+  totalPrice: DecimalFilter
+  unitPrice: DecimalFilter
+}
+
+input PaymentItemUpdateManyMutationInput {
+  createdAt: DateTimeFieldUpdateOperationsInput
+  quantity: IntFieldUpdateOperationsInput
+  totalPrice: DecimalFieldUpdateOperationsInput
+  unitPrice: DecimalFieldUpdateOperationsInput
+}
+
+input PaymentItemUpdateManyWithWhereWithoutFeatureInput {
+  data: PaymentItemUpdateManyMutationInput!
+  where: PaymentItemScalarWhereInput!
+}
+
+input PaymentItemUpdateManyWithWhereWithoutPaymentInput {
+  data: PaymentItemUpdateManyMutationInput!
+  where: PaymentItemScalarWhereInput!
+}
+
+input PaymentItemUpdateManyWithoutFeatureNestedInput {
+  connect: [PaymentItemWhereUniqueInput!]
+  connectOrCreate: [PaymentItemCreateOrConnectWithoutFeatureInput!]
+  create: [PaymentItemCreateWithoutFeatureInput!]
+  createMany: PaymentItemCreateManyFeatureInputEnvelope
+  delete: [PaymentItemWhereUniqueInput!]
+  deleteMany: [PaymentItemScalarWhereInput!]
+  disconnect: [PaymentItemWhereUniqueInput!]
+  set: [PaymentItemWhereUniqueInput!]
+  update: [PaymentItemUpdateWithWhereUniqueWithoutFeatureInput!]
+  updateMany: [PaymentItemUpdateManyWithWhereWithoutFeatureInput!]
+  upsert: [PaymentItemUpsertWithWhereUniqueWithoutFeatureInput!]
+}
+
+input PaymentItemUpdateManyWithoutPaymentNestedInput {
+  connect: [PaymentItemWhereUniqueInput!]
+  connectOrCreate: [PaymentItemCreateOrConnectWithoutPaymentInput!]
+  create: [PaymentItemCreateWithoutPaymentInput!]
+  createMany: PaymentItemCreateManyPaymentInputEnvelope
+  delete: [PaymentItemWhereUniqueInput!]
+  deleteMany: [PaymentItemScalarWhereInput!]
+  disconnect: [PaymentItemWhereUniqueInput!]
+  set: [PaymentItemWhereUniqueInput!]
+  update: [PaymentItemUpdateWithWhereUniqueWithoutPaymentInput!]
+  updateMany: [PaymentItemUpdateManyWithWhereWithoutPaymentInput!]
+  upsert: [PaymentItemUpsertWithWhereUniqueWithoutPaymentInput!]
+}
+
+input PaymentItemUpdateWithWhereUniqueWithoutFeatureInput {
+  data: PaymentItemUpdateWithoutFeatureInput!
+  where: PaymentItemWhereUniqueInput!
+}
+
+input PaymentItemUpdateWithWhereUniqueWithoutPaymentInput {
+  data: PaymentItemUpdateWithoutPaymentInput!
+  where: PaymentItemWhereUniqueInput!
+}
+
+input PaymentItemUpdateWithoutFeatureInput {
+  createdAt: DateTimeFieldUpdateOperationsInput
+  payment: PaymentUpdateOneRequiredWithoutItemsNestedInput
+  quantity: IntFieldUpdateOperationsInput
+  totalPrice: DecimalFieldUpdateOperationsInput
+  unitPrice: DecimalFieldUpdateOperationsInput
+}
+
+input PaymentItemUpdateWithoutPaymentInput {
+  createdAt: DateTimeFieldUpdateOperationsInput
+  feature: PremiumFeatureUpdateOneRequiredWithoutPaymentItemsNestedInput
+  quantity: IntFieldUpdateOperationsInput
+  totalPrice: DecimalFieldUpdateOperationsInput
+  unitPrice: DecimalFieldUpdateOperationsInput
+}
+
+input PaymentItemUpsertWithWhereUniqueWithoutFeatureInput {
+  create: PaymentItemCreateWithoutFeatureInput!
+  update: PaymentItemUpdateWithoutFeatureInput!
+  where: PaymentItemWhereUniqueInput!
+}
+
+input PaymentItemUpsertWithWhereUniqueWithoutPaymentInput {
+  create: PaymentItemCreateWithoutPaymentInput!
+  update: PaymentItemUpdateWithoutPaymentInput!
+  where: PaymentItemWhereUniqueInput!
+}
+
+input PaymentItemWhereInput {
+  AND: [PaymentItemWhereInput!]
+  NOT: [PaymentItemWhereInput!]
+  OR: [PaymentItemWhereInput!]
+  createdAt: DateTimeFilter
+  feature: PremiumFeatureScalarRelationFilter
+  featureId: IntFilter
+  id: IntFilter
+  payment: PaymentScalarRelationFilter
+  paymentId: IntFilter
+  quantity: IntFilter
+  totalPrice: DecimalFilter
+  unitPrice: DecimalFilter
+}
+
+input PaymentItemWhereUniqueInput {
+  AND: [PaymentItemWhereInput!]
+  NOT: [PaymentItemWhereInput!]
+  OR: [PaymentItemWhereInput!]
+  createdAt: DateTimeFilter
+  feature: PremiumFeatureScalarRelationFilter
+  featureId: IntFilter
+  id: Int
+  payment: PaymentScalarRelationFilter
+  paymentId: IntFilter
+  quantity: IntFilter
+  totalPrice: DecimalFilter
+  unitPrice: DecimalFilter
+}
+
+input PaymentListRelationFilter {
+  every: PaymentWhereInput
+  none: PaymentWhereInput
+  some: PaymentWhereInput
+}
+
+input PaymentOrderByRelationAggregateInput {
+  _count: SortOrder
+}
+
+input PaymentScalarRelationFilter {
+  is: PaymentWhereInput
+  isNot: PaymentWhereInput
+}
+
+input PaymentScalarWhereInput {
+  AND: [PaymentScalarWhereInput!]
+  NOT: [PaymentScalarWhereInput!]
+  OR: [PaymentScalarWhereInput!]
+  amount: DecimalFilter
+  createdAt: DateTimeFilter
+  currency: StringFilter
+  description: StringNullableFilter
+  id: IntFilter
+  metadata: JsonNullableFilter
+  paidAt: DateTimeNullableFilter
+  paymentMethod: StringNullableFilter
+  status: EnumPaymentStatusFilter
+  stripeCustomerId: StringNullableFilter
+  stripePaymentId: StringFilter
+  updatedAt: DateTimeFilter
+  userId: IntFilter
+}
+
+enum PaymentStatus {
+  cancelled
+  failed
+  pending
+  processing
+  refunded
+  succeeded
+}
+
+input PaymentUpdateManyMutationInput {
+  amount: DecimalFieldUpdateOperationsInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  currency: StringFieldUpdateOperationsInput
+  description: NullableStringFieldUpdateOperationsInput
+  metadata: JSON
+  paidAt: NullableDateTimeFieldUpdateOperationsInput
+  paymentMethod: NullableStringFieldUpdateOperationsInput
+  status: EnumPaymentStatusFieldUpdateOperationsInput
+  stripeCustomerId: NullableStringFieldUpdateOperationsInput
+  stripePaymentId: StringFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+}
+
+input PaymentUpdateManyWithWhereWithoutUserInput {
+  data: PaymentUpdateManyMutationInput!
+  where: PaymentScalarWhereInput!
+}
+
+input PaymentUpdateManyWithoutUserNestedInput {
+  connect: [PaymentWhereUniqueInput!]
+  connectOrCreate: [PaymentCreateOrConnectWithoutUserInput!]
+  create: [PaymentCreateWithoutUserInput!]
+  createMany: PaymentCreateManyUserInputEnvelope
+  delete: [PaymentWhereUniqueInput!]
+  deleteMany: [PaymentScalarWhereInput!]
+  disconnect: [PaymentWhereUniqueInput!]
+  set: [PaymentWhereUniqueInput!]
+  update: [PaymentUpdateWithWhereUniqueWithoutUserInput!]
+  updateMany: [PaymentUpdateManyWithWhereWithoutUserInput!]
+  upsert: [PaymentUpsertWithWhereUniqueWithoutUserInput!]
+}
+
+input PaymentUpdateOneRequiredWithoutItemsNestedInput {
+  connect: PaymentWhereUniqueInput
+  connectOrCreate: PaymentCreateOrConnectWithoutItemsInput
+  create: PaymentCreateWithoutItemsInput
+  update: PaymentUpdateToOneWithWhereWithoutItemsInput
+  upsert: PaymentUpsertWithoutItemsInput
+}
+
+input PaymentUpdateToOneWithWhereWithoutItemsInput {
+  data: PaymentUpdateWithoutItemsInput!
+  where: PaymentWhereInput
+}
+
+input PaymentUpdateWithWhereUniqueWithoutUserInput {
+  data: PaymentUpdateWithoutUserInput!
+  where: PaymentWhereUniqueInput!
+}
+
+input PaymentUpdateWithoutItemsInput {
+  amount: DecimalFieldUpdateOperationsInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  currency: StringFieldUpdateOperationsInput
+  description: NullableStringFieldUpdateOperationsInput
+  metadata: JSON
+  paidAt: NullableDateTimeFieldUpdateOperationsInput
+  paymentMethod: NullableStringFieldUpdateOperationsInput
+  status: EnumPaymentStatusFieldUpdateOperationsInput
+  stripeCustomerId: NullableStringFieldUpdateOperationsInput
+  stripePaymentId: StringFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+  user: UserUpdateOneRequiredWithoutPaymentsNestedInput
+}
+
+input PaymentUpdateWithoutUserInput {
+  amount: DecimalFieldUpdateOperationsInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  currency: StringFieldUpdateOperationsInput
+  description: NullableStringFieldUpdateOperationsInput
+  items: PaymentItemUpdateManyWithoutPaymentNestedInput
+  metadata: JSON
+  paidAt: NullableDateTimeFieldUpdateOperationsInput
+  paymentMethod: NullableStringFieldUpdateOperationsInput
+  status: EnumPaymentStatusFieldUpdateOperationsInput
+  stripeCustomerId: NullableStringFieldUpdateOperationsInput
+  stripePaymentId: StringFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+}
+
+input PaymentUpsertWithWhereUniqueWithoutUserInput {
+  create: PaymentCreateWithoutUserInput!
+  update: PaymentUpdateWithoutUserInput!
+  where: PaymentWhereUniqueInput!
+}
+
+input PaymentUpsertWithoutItemsInput {
+  create: PaymentCreateWithoutItemsInput!
+  update: PaymentUpdateWithoutItemsInput!
+  where: PaymentWhereInput
+}
+
+input PaymentWhereInput {
+  AND: [PaymentWhereInput!]
+  NOT: [PaymentWhereInput!]
+  OR: [PaymentWhereInput!]
+  amount: DecimalFilter
+  createdAt: DateTimeFilter
+  currency: StringFilter
+  description: StringNullableFilter
+  id: IntFilter
+  items: PaymentItemListRelationFilter
+  metadata: JsonNullableFilter
+  paidAt: DateTimeNullableFilter
+  paymentMethod: StringNullableFilter
+  status: EnumPaymentStatusFilter
+  stripeCustomerId: StringNullableFilter
+  stripePaymentId: StringFilter
+  updatedAt: DateTimeFilter
+  user: UserScalarRelationFilter
+  userId: IntFilter
+}
+
+input PaymentWhereUniqueInput {
+  AND: [PaymentWhereInput!]
+  NOT: [PaymentWhereInput!]
+  OR: [PaymentWhereInput!]
+  amount: DecimalFilter
+  createdAt: DateTimeFilter
+  currency: StringFilter
+  description: StringNullableFilter
+  id: Int
+  items: PaymentItemListRelationFilter
+  metadata: JsonNullableFilter
+  paidAt: DateTimeNullableFilter
+  paymentMethod: StringNullableFilter
+  status: EnumPaymentStatusFilter
+  stripeCustomerId: StringNullableFilter
+  stripePaymentId: String
+  updatedAt: DateTimeFilter
+  user: UserScalarRelationFilter
+  userId: IntFilter
+}
+
+type PremiumFeature {
+  _count: PremiumFeatureCount!
+  createdAt: DateTime!
+  currency: String!
+  description: String
+  displayName: String!
+  eventFeatures: [EventPremiumFeature!]
+  id: ID!
+  isActive: Boolean!
+  name: String!
+  paymentItems: [PaymentItem!]
+  price: Decimal!
+  updatedAt: DateTime!
+}
+
+type PremiumFeatureCount {
+  eventFeatures: Int!
+  paymentItems: Int!
+}
+
+input PremiumFeatureCreateNestedOneWithoutEventFeaturesInput {
+  connect: PremiumFeatureWhereUniqueInput
+  connectOrCreate: PremiumFeatureCreateOrConnectWithoutEventFeaturesInput
+  create: PremiumFeatureCreateWithoutEventFeaturesInput
+}
+
+input PremiumFeatureCreateNestedOneWithoutPaymentItemsInput {
+  connect: PremiumFeatureWhereUniqueInput
+  connectOrCreate: PremiumFeatureCreateOrConnectWithoutPaymentItemsInput
+  create: PremiumFeatureCreateWithoutPaymentItemsInput
+}
+
+input PremiumFeatureCreateOrConnectWithoutEventFeaturesInput {
+  create: PremiumFeatureCreateWithoutEventFeaturesInput!
+  where: PremiumFeatureWhereUniqueInput!
+}
+
+input PremiumFeatureCreateOrConnectWithoutPaymentItemsInput {
+  create: PremiumFeatureCreateWithoutPaymentItemsInput!
+  where: PremiumFeatureWhereUniqueInput!
+}
+
+input PremiumFeatureCreateWithoutEventFeaturesInput {
+  createdAt: DateTime
+  currency: String
+  description: String
+  displayName: String!
+  isActive: Boolean
+  name: String!
+  paymentItems: PaymentItemCreateNestedManyWithoutFeatureInput
+  price: Decimal!
+  updatedAt: DateTime
+}
+
+input PremiumFeatureCreateWithoutPaymentItemsInput {
+  createdAt: DateTime
+  currency: String
+  description: String
+  displayName: String!
+  eventFeatures: EventPremiumFeatureCreateNestedManyWithoutFeatureInput
+  isActive: Boolean
+  name: String!
+  price: Decimal!
+  updatedAt: DateTime
+}
+
+input PremiumFeatureScalarRelationFilter {
+  is: PremiumFeatureWhereInput
+  isNot: PremiumFeatureWhereInput
+}
+
+input PremiumFeatureUpdateOneRequiredWithoutEventFeaturesNestedInput {
+  connect: PremiumFeatureWhereUniqueInput
+  connectOrCreate: PremiumFeatureCreateOrConnectWithoutEventFeaturesInput
+  create: PremiumFeatureCreateWithoutEventFeaturesInput
+  update: PremiumFeatureUpdateToOneWithWhereWithoutEventFeaturesInput
+  upsert: PremiumFeatureUpsertWithoutEventFeaturesInput
+}
+
+input PremiumFeatureUpdateOneRequiredWithoutPaymentItemsNestedInput {
+  connect: PremiumFeatureWhereUniqueInput
+  connectOrCreate: PremiumFeatureCreateOrConnectWithoutPaymentItemsInput
+  create: PremiumFeatureCreateWithoutPaymentItemsInput
+  update: PremiumFeatureUpdateToOneWithWhereWithoutPaymentItemsInput
+  upsert: PremiumFeatureUpsertWithoutPaymentItemsInput
+}
+
+input PremiumFeatureUpdateToOneWithWhereWithoutEventFeaturesInput {
+  data: PremiumFeatureUpdateWithoutEventFeaturesInput!
+  where: PremiumFeatureWhereInput
+}
+
+input PremiumFeatureUpdateToOneWithWhereWithoutPaymentItemsInput {
+  data: PremiumFeatureUpdateWithoutPaymentItemsInput!
+  where: PremiumFeatureWhereInput
+}
+
+input PremiumFeatureUpdateWithoutEventFeaturesInput {
+  createdAt: DateTimeFieldUpdateOperationsInput
+  currency: StringFieldUpdateOperationsInput
+  description: NullableStringFieldUpdateOperationsInput
+  displayName: StringFieldUpdateOperationsInput
+  isActive: BoolFieldUpdateOperationsInput
+  name: StringFieldUpdateOperationsInput
+  paymentItems: PaymentItemUpdateManyWithoutFeatureNestedInput
+  price: DecimalFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+}
+
+input PremiumFeatureUpdateWithoutPaymentItemsInput {
+  createdAt: DateTimeFieldUpdateOperationsInput
+  currency: StringFieldUpdateOperationsInput
+  description: NullableStringFieldUpdateOperationsInput
+  displayName: StringFieldUpdateOperationsInput
+  eventFeatures: EventPremiumFeatureUpdateManyWithoutFeatureNestedInput
+  isActive: BoolFieldUpdateOperationsInput
+  name: StringFieldUpdateOperationsInput
+  price: DecimalFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+}
+
+input PremiumFeatureUpsertWithoutEventFeaturesInput {
+  create: PremiumFeatureCreateWithoutEventFeaturesInput!
+  update: PremiumFeatureUpdateWithoutEventFeaturesInput!
+  where: PremiumFeatureWhereInput
+}
+
+input PremiumFeatureUpsertWithoutPaymentItemsInput {
+  create: PremiumFeatureCreateWithoutPaymentItemsInput!
+  update: PremiumFeatureUpdateWithoutPaymentItemsInput!
+  where: PremiumFeatureWhereInput
+}
+
+input PremiumFeatureWhereInput {
+  AND: [PremiumFeatureWhereInput!]
+  NOT: [PremiumFeatureWhereInput!]
+  OR: [PremiumFeatureWhereInput!]
+  createdAt: DateTimeFilter
+  currency: StringFilter
+  description: StringNullableFilter
+  displayName: StringFilter
+  eventFeatures: EventPremiumFeatureListRelationFilter
+  id: IntFilter
+  isActive: BoolFilter
+  name: StringFilter
+  paymentItems: PaymentItemListRelationFilter
+  price: DecimalFilter
+  updatedAt: DateTimeFilter
+}
+
+input PremiumFeatureWhereUniqueInput {
+  AND: [PremiumFeatureWhereInput!]
+  NOT: [PremiumFeatureWhereInput!]
+  OR: [PremiumFeatureWhereInput!]
+  createdAt: DateTimeFilter
+  currency: StringFilter
+  description: StringNullableFilter
+  displayName: StringFilter
+  eventFeatures: EventPremiumFeatureListRelationFilter
+  id: Int
+  isActive: BoolFilter
+  name: String
+  paymentItems: PaymentItemListRelationFilter
+  price: DecimalFilter
+  updatedAt: DateTimeFilter
+}
+
+type Query {
+  aggregateEvent(_avg: EventAvgAggregateInput, _count: EventCountAggregateInput, _max: EventMaxAggregateInput, _min: EventMinAggregateInput, _sum: EventSumAggregateInput, cursor: EventWhereUniqueInput, orderBy: [EventOrderByWithRelationInput!], skip: Int, take: Int, where: EventWhereInput): AggregateEvent
+  event(cursor: EventWhereUniqueInput, distinct: [EventScalarFieldEnum!], orderBy: [EventOrderByWithRelationInput!], skip: Int, take: Int, where: EventWhereInput): Event
+  events(cursor: EventWhereUniqueInput, distinct: [EventScalarFieldEnum!], orderBy: [EventOrderByWithRelationInput!], skip: Int, take: Int, where: EventWhereInput): [Event!]
+  me: User
+  myEvent(cursor: EventWhereUniqueInput, distinct: [EventScalarFieldEnum!], orderBy: [EventOrderByWithRelationInput!], skip: Int, take: Int, where: EventWhereInput): Event
+  myEvents(cursor: EventWhereUniqueInput, distinct: [EventScalarFieldEnum!], orderBy: [EventOrderByWithRelationInput!], skip: Int, take: Int, where: EventWhereInput): [Event!]
+  user(cursor: UserWhereUniqueInput, distinct: [UserScalarFieldEnum!], orderBy: [UserOrderByWithRelationInput!], skip: Int, take: Int, where: UserWhereInput): User
+}
+
+enum QueryMode {
+  default
+  insensitive
+}
+
+enum SortOrder {
+  asc
+  desc
+}
+
+input SortOrderInput {
+  nulls: NullsOrder
+  sort: SortOrder!
+}
+
+enum Status {
+  future
+  pending
+  private
+  publish
+}
+
+enum StorageType {
+  gcs
+  local
+  s3
+}
+
+input StringFieldUpdateOperationsInput {
+  set: String
+}
+
+input StringFilter {
+  contains: String
+  endsWith: String
+  equals: String
+  gt: String
+  gte: String
+  in: [String!]
+  lt: String
+  lte: String
+  not: NestedStringFilter
+  notIn: [String!]
+  search: String
+  startsWith: String
+}
+
+input StringNullableFilter {
+  contains: String
+  endsWith: String
+  equals: String
+  gt: String
+  gte: String
+  in: [String!]
+  lt: String
+  lte: String
+  not: NestedStringNullableFilter
+  notIn: [String!]
+  search: String
+  startsWith: String
+}
+
+type UploadedFile {
+  _count: UploadedFileCount!
+  analyses: [ImageAnalysis!]
+  bucketName: String
+  createdAt: DateTime!
+  filename: String!
+  id: ID!
+  isOptimized: Boolean!
+  mimeType: String!
+  objectKey: String
+  optimizedUrl: String
+  originalName: String!
+  size: Int!
+  storageType: StorageType!
+  updatedAt: DateTime!
+  url: String!
+  user: User!
+  userId: Int!
+}
+
+type UploadedFileCount {
+  analyses: Int!
+}
+
+input UploadedFileCreateManyUserInput {
+  bucketName: String
+  createdAt: DateTime
+  filename: String!
+  id: Int
+  isOptimized: Boolean
+  mimeType: String!
+  objectKey: String
+  optimizedUrl: String
+  originalName: String!
+  size: Int!
+  storageType: StorageType
+  updatedAt: DateTime
+  url: String!
+}
+
+input UploadedFileCreateManyUserInputEnvelope {
+  data: [UploadedFileCreateManyUserInput!]!
+  skipDuplicates: Boolean
+}
+
+input UploadedFileCreateNestedManyWithoutUserInput {
+  connect: [UploadedFileWhereUniqueInput!]
+  connectOrCreate: [UploadedFileCreateOrConnectWithoutUserInput!]
+  create: [UploadedFileCreateWithoutUserInput!]
+  createMany: UploadedFileCreateManyUserInputEnvelope
+}
+
+input UploadedFileCreateNestedOneWithoutAnalysesInput {
+  connect: UploadedFileWhereUniqueInput
+  connectOrCreate: UploadedFileCreateOrConnectWithoutAnalysesInput
+  create: UploadedFileCreateWithoutAnalysesInput
+}
+
+input UploadedFileCreateOrConnectWithoutAnalysesInput {
+  create: UploadedFileCreateWithoutAnalysesInput!
+  where: UploadedFileWhereUniqueInput!
+}
+
+input UploadedFileCreateOrConnectWithoutUserInput {
+  create: UploadedFileCreateWithoutUserInput!
+  where: UploadedFileWhereUniqueInput!
+}
+
+input UploadedFileCreateWithoutAnalysesInput {
+  bucketName: String
+  createdAt: DateTime
+  filename: String!
+  isOptimized: Boolean
+  mimeType: String!
+  objectKey: String
+  optimizedUrl: String
+  originalName: String!
+  size: Int!
+  storageType: StorageType
+  updatedAt: DateTime
+  url: String!
+  user: UserCreateNestedOneWithoutFilesInput!
+}
+
+input UploadedFileCreateWithoutUserInput {
+  analyses: ImageAnalysisCreateNestedManyWithoutFileInput
+  bucketName: String
+  createdAt: DateTime
+  filename: String!
+  isOptimized: Boolean
+  mimeType: String!
+  objectKey: String
+  optimizedUrl: String
+  originalName: String!
+  size: Int!
+  storageType: StorageType
+  updatedAt: DateTime
+  url: String!
+}
+
+input UploadedFileListRelationFilter {
+  every: UploadedFileWhereInput
+  none: UploadedFileWhereInput
+  some: UploadedFileWhereInput
+}
+
+input UploadedFileOrderByRelationAggregateInput {
+  _count: SortOrder
+}
+
+input UploadedFileScalarRelationFilter {
+  is: UploadedFileWhereInput
+  isNot: UploadedFileWhereInput
+}
+
+input UploadedFileScalarWhereInput {
+  AND: [UploadedFileScalarWhereInput!]
+  NOT: [UploadedFileScalarWhereInput!]
+  OR: [UploadedFileScalarWhereInput!]
+  bucketName: StringNullableFilter
+  createdAt: DateTimeFilter
+  filename: StringFilter
+  id: IntFilter
+  isOptimized: BoolFilter
+  mimeType: StringFilter
+  objectKey: StringNullableFilter
+  optimizedUrl: StringNullableFilter
+  originalName: StringFilter
+  size: IntFilter
+  storageType: EnumStorageTypeFilter
+  updatedAt: DateTimeFilter
+  url: StringFilter
+  userId: IntFilter
+}
+
+input UploadedFileUpdateManyMutationInput {
+  bucketName: NullableStringFieldUpdateOperationsInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  filename: StringFieldUpdateOperationsInput
+  isOptimized: BoolFieldUpdateOperationsInput
+  mimeType: StringFieldUpdateOperationsInput
+  objectKey: NullableStringFieldUpdateOperationsInput
+  optimizedUrl: NullableStringFieldUpdateOperationsInput
+  originalName: StringFieldUpdateOperationsInput
+  size: IntFieldUpdateOperationsInput
+  storageType: EnumStorageTypeFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+  url: StringFieldUpdateOperationsInput
+}
+
+input UploadedFileUpdateManyWithWhereWithoutUserInput {
+  data: UploadedFileUpdateManyMutationInput!
+  where: UploadedFileScalarWhereInput!
+}
+
+input UploadedFileUpdateManyWithoutUserNestedInput {
+  connect: [UploadedFileWhereUniqueInput!]
+  connectOrCreate: [UploadedFileCreateOrConnectWithoutUserInput!]
+  create: [UploadedFileCreateWithoutUserInput!]
+  createMany: UploadedFileCreateManyUserInputEnvelope
+  delete: [UploadedFileWhereUniqueInput!]
+  deleteMany: [UploadedFileScalarWhereInput!]
+  disconnect: [UploadedFileWhereUniqueInput!]
+  set: [UploadedFileWhereUniqueInput!]
+  update: [UploadedFileUpdateWithWhereUniqueWithoutUserInput!]
+  updateMany: [UploadedFileUpdateManyWithWhereWithoutUserInput!]
+  upsert: [UploadedFileUpsertWithWhereUniqueWithoutUserInput!]
+}
+
+input UploadedFileUpdateOneRequiredWithoutAnalysesNestedInput {
+  connect: UploadedFileWhereUniqueInput
+  connectOrCreate: UploadedFileCreateOrConnectWithoutAnalysesInput
+  create: UploadedFileCreateWithoutAnalysesInput
+  update: UploadedFileUpdateToOneWithWhereWithoutAnalysesInput
+  upsert: UploadedFileUpsertWithoutAnalysesInput
+}
+
+input UploadedFileUpdateToOneWithWhereWithoutAnalysesInput {
+  data: UploadedFileUpdateWithoutAnalysesInput!
+  where: UploadedFileWhereInput
+}
+
+input UploadedFileUpdateWithWhereUniqueWithoutUserInput {
+  data: UploadedFileUpdateWithoutUserInput!
+  where: UploadedFileWhereUniqueInput!
+}
+
+input UploadedFileUpdateWithoutAnalysesInput {
+  bucketName: NullableStringFieldUpdateOperationsInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  filename: StringFieldUpdateOperationsInput
+  isOptimized: BoolFieldUpdateOperationsInput
+  mimeType: StringFieldUpdateOperationsInput
+  objectKey: NullableStringFieldUpdateOperationsInput
+  optimizedUrl: NullableStringFieldUpdateOperationsInput
+  originalName: StringFieldUpdateOperationsInput
+  size: IntFieldUpdateOperationsInput
+  storageType: EnumStorageTypeFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+  url: StringFieldUpdateOperationsInput
+  user: UserUpdateOneRequiredWithoutFilesNestedInput
+}
+
+input UploadedFileUpdateWithoutUserInput {
+  analyses: ImageAnalysisUpdateManyWithoutFileNestedInput
+  bucketName: NullableStringFieldUpdateOperationsInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  filename: StringFieldUpdateOperationsInput
+  isOptimized: BoolFieldUpdateOperationsInput
+  mimeType: StringFieldUpdateOperationsInput
+  objectKey: NullableStringFieldUpdateOperationsInput
+  optimizedUrl: NullableStringFieldUpdateOperationsInput
+  originalName: StringFieldUpdateOperationsInput
+  size: IntFieldUpdateOperationsInput
+  storageType: EnumStorageTypeFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+  url: StringFieldUpdateOperationsInput
+}
+
+input UploadedFileUpsertWithWhereUniqueWithoutUserInput {
+  create: UploadedFileCreateWithoutUserInput!
+  update: UploadedFileUpdateWithoutUserInput!
+  where: UploadedFileWhereUniqueInput!
+}
+
+input UploadedFileUpsertWithoutAnalysesInput {
+  create: UploadedFileCreateWithoutAnalysesInput!
+  update: UploadedFileUpdateWithoutAnalysesInput!
+  where: UploadedFileWhereInput
+}
+
+input UploadedFileWhereInput {
+  AND: [UploadedFileWhereInput!]
+  NOT: [UploadedFileWhereInput!]
+  OR: [UploadedFileWhereInput!]
+  analyses: ImageAnalysisListRelationFilter
+  bucketName: StringNullableFilter
+  createdAt: DateTimeFilter
+  filename: StringFilter
+  id: IntFilter
+  isOptimized: BoolFilter
+  mimeType: StringFilter
+  objectKey: StringNullableFilter
+  optimizedUrl: StringNullableFilter
+  originalName: StringFilter
+  size: IntFilter
+  storageType: EnumStorageTypeFilter
+  updatedAt: DateTimeFilter
+  url: StringFilter
+  user: UserScalarRelationFilter
+  userId: IntFilter
+}
+
+input UploadedFileWhereUniqueInput {
+  AND: [UploadedFileWhereInput!]
+  NOT: [UploadedFileWhereInput!]
+  OR: [UploadedFileWhereInput!]
+  analyses: ImageAnalysisListRelationFilter
+  bucketName: StringNullableFilter
+  createdAt: DateTimeFilter
+  filename: StringFilter
+  id: Int
+  isOptimized: BoolFilter
+  mimeType: StringFilter
+  objectKey: StringNullableFilter
+  optimizedUrl: StringNullableFilter
+  originalName: StringFilter
+  size: IntFilter
+  storageType: EnumStorageTypeFilter
+  updatedAt: DateTimeFilter
+  url: StringFilter
+  user: UserScalarRelationFilter
+  userId: IntFilter
+}
+
+type User {
+  _count: UserCount!
+  auth: UserAuth
+  authId: Int
+  createdAt: DateTime!
+  detail: UserDetail
+  detailId: Int
+  events: [Event!]
+  files: [UploadedFile!]
+  id: ID!
+  imageAnalyses: [ImageAnalysis!]
+  payments: [Payment!]
+  status: Status!
+  updatedAt: DateTime!
+  uuid: String!
+}
+
+type UserAuth {
+  accessToken: String
+  createdAt: DateTime!
+  id: ID!
+  instagramId: String
+  instagramToken: String
+  refreshToken: String
+  tokenExpiresAt: DateTime
+  updatedAt: DateTime!
+  user: User
+}
+
+input UserAuthCreateNestedOneWithoutUserInput {
+  connect: UserAuthWhereUniqueInput
+  connectOrCreate: UserAuthCreateOrConnectWithoutUserInput
+  create: UserAuthCreateWithoutUserInput
+}
+
+input UserAuthCreateOrConnectWithoutUserInput {
+  create: UserAuthCreateWithoutUserInput!
+  where: UserAuthWhereUniqueInput!
+}
+
+input UserAuthCreateWithoutUserInput {
+  accessToken: String
+  createdAt: DateTime
+  instagramId: String
+  instagramToken: String
+  refreshToken: String
+  tokenExpiresAt: DateTime
+  updatedAt: DateTime
+}
+
+input UserAuthNullableScalarRelationFilter {
+  is: UserAuthWhereInput
+  isNot: UserAuthWhereInput
+}
+
+enum UserAuthOrderByRelevanceFieldEnum {
+  accessToken
+  instagramId
+  instagramToken
+  refreshToken
+}
+
+input UserAuthOrderByRelevanceInput {
+  fields: [UserAuthOrderByRelevanceFieldEnum!]!
+  search: String!
+  sort: SortOrder!
+}
+
+input UserAuthOrderByWithRelationInput {
+  _relevance: UserAuthOrderByRelevanceInput
+  accessToken: SortOrderInput
+  createdAt: SortOrder
+  id: SortOrder
+  instagramId: SortOrderInput
+  instagramToken: SortOrderInput
+  refreshToken: SortOrderInput
+  tokenExpiresAt: SortOrderInput
+  updatedAt: SortOrder
+  user: UserOrderByWithRelationInput
+}
+
+input UserAuthUpdateOneWithoutUserNestedInput {
+  connect: UserAuthWhereUniqueInput
+  connectOrCreate: UserAuthCreateOrConnectWithoutUserInput
+  create: UserAuthCreateWithoutUserInput
+  delete: UserAuthWhereInput
+  disconnect: UserAuthWhereInput
+  update: UserAuthUpdateToOneWithWhereWithoutUserInput
+  upsert: UserAuthUpsertWithoutUserInput
+}
+
+input UserAuthUpdateToOneWithWhereWithoutUserInput {
+  data: UserAuthUpdateWithoutUserInput!
+  where: UserAuthWhereInput
+}
+
+input UserAuthUpdateWithoutUserInput {
+  accessToken: NullableStringFieldUpdateOperationsInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  instagramId: NullableStringFieldUpdateOperationsInput
+  instagramToken: NullableStringFieldUpdateOperationsInput
+  refreshToken: NullableStringFieldUpdateOperationsInput
+  tokenExpiresAt: NullableDateTimeFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+}
+
+input UserAuthUpsertWithoutUserInput {
+  create: UserAuthCreateWithoutUserInput!
+  update: UserAuthUpdateWithoutUserInput!
+  where: UserAuthWhereInput
+}
+
+input UserAuthWhereInput {
+  AND: [UserAuthWhereInput!]
+  NOT: [UserAuthWhereInput!]
+  OR: [UserAuthWhereInput!]
+  accessToken: StringNullableFilter
+  createdAt: DateTimeFilter
+  id: IntFilter
+  instagramId: StringNullableFilter
+  instagramToken: StringNullableFilter
+  refreshToken: StringNullableFilter
+  tokenExpiresAt: DateTimeNullableFilter
+  updatedAt: DateTimeFilter
+  user: UserNullableScalarRelationFilter
+}
+
+input UserAuthWhereUniqueInput {
+  AND: [UserAuthWhereInput!]
+  NOT: [UserAuthWhereInput!]
+  OR: [UserAuthWhereInput!]
+  accessToken: StringNullableFilter
+  createdAt: DateTimeFilter
+  id: Int
+  instagramId: String
+  instagramToken: StringNullableFilter
+  refreshToken: StringNullableFilter
+  tokenExpiresAt: DateTimeNullableFilter
+  updatedAt: DateTimeFilter
+  user: UserNullableScalarRelationFilter
+}
+
+type UserCount {
+  events: Int!
+  files: Int!
+  imageAnalyses: Int!
+  payments: Int!
+}
+
+input UserCreateNestedOneWithoutEventsInput {
+  connect: UserWhereUniqueInput
+  connectOrCreate: UserCreateOrConnectWithoutEventsInput
+  create: UserCreateWithoutEventsInput
+}
+
+input UserCreateNestedOneWithoutFilesInput {
+  connect: UserWhereUniqueInput
+  connectOrCreate: UserCreateOrConnectWithoutFilesInput
+  create: UserCreateWithoutFilesInput
+}
+
+input UserCreateNestedOneWithoutImageAnalysesInput {
+  connect: UserWhereUniqueInput
+  connectOrCreate: UserCreateOrConnectWithoutImageAnalysesInput
+  create: UserCreateWithoutImageAnalysesInput
+}
+
+input UserCreateNestedOneWithoutPaymentsInput {
+  connect: UserWhereUniqueInput
+  connectOrCreate: UserCreateOrConnectWithoutPaymentsInput
+  create: UserCreateWithoutPaymentsInput
+}
+
+input UserCreateOrConnectWithoutEventsInput {
+  create: UserCreateWithoutEventsInput!
+  where: UserWhereUniqueInput!
+}
+
+input UserCreateOrConnectWithoutFilesInput {
+  create: UserCreateWithoutFilesInput!
+  where: UserWhereUniqueInput!
+}
+
+input UserCreateOrConnectWithoutImageAnalysesInput {
+  create: UserCreateWithoutImageAnalysesInput!
+  where: UserWhereUniqueInput!
+}
+
+input UserCreateOrConnectWithoutPaymentsInput {
+  create: UserCreateWithoutPaymentsInput!
+  where: UserWhereUniqueInput!
+}
+
+input UserCreateWithoutEventsInput {
+  auth: UserAuthCreateNestedOneWithoutUserInput
+  createdAt: DateTime
+  detail: UserDetailCreateNestedOneWithoutUserInput
+  files: UploadedFileCreateNestedManyWithoutUserInput
+  imageAnalyses: ImageAnalysisCreateNestedManyWithoutUserInput
+  payments: PaymentCreateNestedManyWithoutUserInput
+  status: Status
+  updatedAt: DateTime
+  uuid: String
+}
+
+input UserCreateWithoutFilesInput {
+  auth: UserAuthCreateNestedOneWithoutUserInput
+  createdAt: DateTime
+  detail: UserDetailCreateNestedOneWithoutUserInput
+  events: EventCreateNestedManyWithoutUserInput
+  imageAnalyses: ImageAnalysisCreateNestedManyWithoutUserInput
+  payments: PaymentCreateNestedManyWithoutUserInput
+  status: Status
+  updatedAt: DateTime
+  uuid: String
+}
+
+input UserCreateWithoutImageAnalysesInput {
+  auth: UserAuthCreateNestedOneWithoutUserInput
+  createdAt: DateTime
+  detail: UserDetailCreateNestedOneWithoutUserInput
+  events: EventCreateNestedManyWithoutUserInput
+  files: UploadedFileCreateNestedManyWithoutUserInput
+  payments: PaymentCreateNestedManyWithoutUserInput
+  status: Status
+  updatedAt: DateTime
+  uuid: String
+}
+
+input UserCreateWithoutPaymentsInput {
+  auth: UserAuthCreateNestedOneWithoutUserInput
+  createdAt: DateTime
+  detail: UserDetailCreateNestedOneWithoutUserInput
+  events: EventCreateNestedManyWithoutUserInput
+  files: UploadedFileCreateNestedManyWithoutUserInput
+  imageAnalyses: ImageAnalysisCreateNestedManyWithoutUserInput
+  status: Status
+  updatedAt: DateTime
+  uuid: String
+}
+
+type UserDetail {
+  bio: String
+  createdAt: DateTime!
+  displayName: String
+  email: String!
+  id: ID!
+  image: String
+  name: String!
+  updatedAt: DateTime!
+  user: User
+}
+
+input UserDetailCreateNestedOneWithoutUserInput {
+  connect: UserDetailWhereUniqueInput
+  connectOrCreate: UserDetailCreateOrConnectWithoutUserInput
+  create: UserDetailCreateWithoutUserInput
+}
+
+input UserDetailCreateOrConnectWithoutUserInput {
+  create: UserDetailCreateWithoutUserInput!
+  where: UserDetailWhereUniqueInput!
+}
+
+input UserDetailCreateWithoutUserInput {
+  bio: String
+  createdAt: DateTime
+  displayName: String
+  email: String!
+  image: String
+  name: String!
+  updatedAt: DateTime
+}
+
+input UserDetailNullableScalarRelationFilter {
+  is: UserDetailWhereInput
+  isNot: UserDetailWhereInput
+}
+
+enum UserDetailOrderByRelevanceFieldEnum {
+  bio
+  displayName
+  email
+  image
+  name
+}
+
+input UserDetailOrderByRelevanceInput {
+  fields: [UserDetailOrderByRelevanceFieldEnum!]!
+  search: String!
+  sort: SortOrder!
+}
+
+input UserDetailOrderByWithRelationInput {
+  _relevance: UserDetailOrderByRelevanceInput
+  bio: SortOrderInput
+  createdAt: SortOrder
+  displayName: SortOrderInput
+  email: SortOrder
+  id: SortOrder
+  image: SortOrderInput
+  name: SortOrder
+  updatedAt: SortOrder
+  user: UserOrderByWithRelationInput
+}
+
+input UserDetailUpdateOneWithoutUserNestedInput {
+  connect: UserDetailWhereUniqueInput
+  connectOrCreate: UserDetailCreateOrConnectWithoutUserInput
+  create: UserDetailCreateWithoutUserInput
+  delete: UserDetailWhereInput
+  disconnect: UserDetailWhereInput
+  update: UserDetailUpdateToOneWithWhereWithoutUserInput
+  upsert: UserDetailUpsertWithoutUserInput
+}
+
+input UserDetailUpdateToOneWithWhereWithoutUserInput {
+  data: UserDetailUpdateWithoutUserInput!
+  where: UserDetailWhereInput
+}
+
+input UserDetailUpdateWithoutUserInput {
+  bio: NullableStringFieldUpdateOperationsInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  displayName: NullableStringFieldUpdateOperationsInput
+  email: StringFieldUpdateOperationsInput
+  image: NullableStringFieldUpdateOperationsInput
+  name: StringFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+}
+
+input UserDetailUpsertWithoutUserInput {
+  create: UserDetailCreateWithoutUserInput!
+  update: UserDetailUpdateWithoutUserInput!
+  where: UserDetailWhereInput
+}
+
+input UserDetailWhereInput {
+  AND: [UserDetailWhereInput!]
+  NOT: [UserDetailWhereInput!]
+  OR: [UserDetailWhereInput!]
+  bio: StringNullableFilter
+  createdAt: DateTimeFilter
+  displayName: StringNullableFilter
+  email: StringFilter
+  id: IntFilter
+  image: StringNullableFilter
+  name: StringFilter
+  updatedAt: DateTimeFilter
+  user: UserNullableScalarRelationFilter
+}
+
+input UserDetailWhereUniqueInput {
+  AND: [UserDetailWhereInput!]
+  NOT: [UserDetailWhereInput!]
+  OR: [UserDetailWhereInput!]
+  bio: StringNullableFilter
+  createdAt: DateTimeFilter
+  displayName: StringNullableFilter
+  email: String
+  id: Int
+  image: StringNullableFilter
+  name: StringFilter
+  updatedAt: DateTimeFilter
+  user: UserNullableScalarRelationFilter
+}
+
+input UserNullableScalarRelationFilter {
+  is: UserWhereInput
+  isNot: UserWhereInput
+}
+
+enum UserOrderByRelevanceFieldEnum {
+  uuid
+}
+
+input UserOrderByRelevanceInput {
+  fields: [UserOrderByRelevanceFieldEnum!]!
+  search: String!
+  sort: SortOrder!
+}
+
+input UserOrderByWithRelationInput {
+  _relevance: UserOrderByRelevanceInput
+  auth: UserAuthOrderByWithRelationInput
+  authId: SortOrderInput
+  createdAt: SortOrder
+  detail: UserDetailOrderByWithRelationInput
+  detailId: SortOrderInput
+  events: EventOrderByRelationAggregateInput
+  files: UploadedFileOrderByRelationAggregateInput
+  id: SortOrder
+  imageAnalyses: ImageAnalysisOrderByRelationAggregateInput
+  payments: PaymentOrderByRelationAggregateInput
+  status: SortOrder
+  updatedAt: SortOrder
+  uuid: SortOrder
+}
+
+enum UserScalarFieldEnum {
+  authId
+  createdAt
+  detailId
+  id
+  status
+  updatedAt
+  uuid
+}
+
+input UserScalarRelationFilter {
+  is: UserWhereInput
+  isNot: UserWhereInput
+}
+
+input UserUpdateOneRequiredWithoutEventsNestedInput {
+  connect: UserWhereUniqueInput
+  connectOrCreate: UserCreateOrConnectWithoutEventsInput
+  create: UserCreateWithoutEventsInput
+  update: UserUpdateToOneWithWhereWithoutEventsInput
+  upsert: UserUpsertWithoutEventsInput
+}
+
+input UserUpdateOneRequiredWithoutFilesNestedInput {
+  connect: UserWhereUniqueInput
+  connectOrCreate: UserCreateOrConnectWithoutFilesInput
+  create: UserCreateWithoutFilesInput
+  update: UserUpdateToOneWithWhereWithoutFilesInput
+  upsert: UserUpsertWithoutFilesInput
+}
+
+input UserUpdateOneRequiredWithoutImageAnalysesNestedInput {
+  connect: UserWhereUniqueInput
+  connectOrCreate: UserCreateOrConnectWithoutImageAnalysesInput
+  create: UserCreateWithoutImageAnalysesInput
+  update: UserUpdateToOneWithWhereWithoutImageAnalysesInput
+  upsert: UserUpsertWithoutImageAnalysesInput
+}
+
+input UserUpdateOneRequiredWithoutPaymentsNestedInput {
+  connect: UserWhereUniqueInput
+  connectOrCreate: UserCreateOrConnectWithoutPaymentsInput
+  create: UserCreateWithoutPaymentsInput
+  update: UserUpdateToOneWithWhereWithoutPaymentsInput
+  upsert: UserUpsertWithoutPaymentsInput
+}
+
+input UserUpdateToOneWithWhereWithoutEventsInput {
+  data: UserUpdateWithoutEventsInput!
+  where: UserWhereInput
+}
+
+input UserUpdateToOneWithWhereWithoutFilesInput {
+  data: UserUpdateWithoutFilesInput!
+  where: UserWhereInput
+}
+
+input UserUpdateToOneWithWhereWithoutImageAnalysesInput {
+  data: UserUpdateWithoutImageAnalysesInput!
+  where: UserWhereInput
+}
+
+input UserUpdateToOneWithWhereWithoutPaymentsInput {
+  data: UserUpdateWithoutPaymentsInput!
+  where: UserWhereInput
+}
+
+input UserUpdateWithoutEventsInput {
+  auth: UserAuthUpdateOneWithoutUserNestedInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  detail: UserDetailUpdateOneWithoutUserNestedInput
+  files: UploadedFileUpdateManyWithoutUserNestedInput
+  imageAnalyses: ImageAnalysisUpdateManyWithoutUserNestedInput
+  payments: PaymentUpdateManyWithoutUserNestedInput
+  status: EnumStatusFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+  uuid: StringFieldUpdateOperationsInput
+}
+
+input UserUpdateWithoutFilesInput {
+  auth: UserAuthUpdateOneWithoutUserNestedInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  detail: UserDetailUpdateOneWithoutUserNestedInput
+  events: EventUpdateManyWithoutUserNestedInput
+  imageAnalyses: ImageAnalysisUpdateManyWithoutUserNestedInput
+  payments: PaymentUpdateManyWithoutUserNestedInput
+  status: EnumStatusFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+  uuid: StringFieldUpdateOperationsInput
+}
+
+input UserUpdateWithoutImageAnalysesInput {
+  auth: UserAuthUpdateOneWithoutUserNestedInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  detail: UserDetailUpdateOneWithoutUserNestedInput
+  events: EventUpdateManyWithoutUserNestedInput
+  files: UploadedFileUpdateManyWithoutUserNestedInput
+  payments: PaymentUpdateManyWithoutUserNestedInput
+  status: EnumStatusFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+  uuid: StringFieldUpdateOperationsInput
+}
+
+input UserUpdateWithoutPaymentsInput {
+  auth: UserAuthUpdateOneWithoutUserNestedInput
+  createdAt: DateTimeFieldUpdateOperationsInput
+  detail: UserDetailUpdateOneWithoutUserNestedInput
+  events: EventUpdateManyWithoutUserNestedInput
+  files: UploadedFileUpdateManyWithoutUserNestedInput
+  imageAnalyses: ImageAnalysisUpdateManyWithoutUserNestedInput
+  status: EnumStatusFieldUpdateOperationsInput
+  updatedAt: DateTimeFieldUpdateOperationsInput
+  uuid: StringFieldUpdateOperationsInput
+}
+
+input UserUpsertWithoutEventsInput {
+  create: UserCreateWithoutEventsInput!
+  update: UserUpdateWithoutEventsInput!
+  where: UserWhereInput
+}
+
+input UserUpsertWithoutFilesInput {
+  create: UserCreateWithoutFilesInput!
+  update: UserUpdateWithoutFilesInput!
+  where: UserWhereInput
+}
+
+input UserUpsertWithoutImageAnalysesInput {
+  create: UserCreateWithoutImageAnalysesInput!
+  update: UserUpdateWithoutImageAnalysesInput!
+  where: UserWhereInput
+}
+
+input UserUpsertWithoutPaymentsInput {
+  create: UserCreateWithoutPaymentsInput!
+  update: UserUpdateWithoutPaymentsInput!
+  where: UserWhereInput
+}
+
+input UserWhereInput {
+  AND: [UserWhereInput!]
+  NOT: [UserWhereInput!]
+  OR: [UserWhereInput!]
+  auth: UserAuthNullableScalarRelationFilter
+  authId: IntNullableFilter
+  createdAt: DateTimeFilter
+  detail: UserDetailNullableScalarRelationFilter
+  detailId: IntNullableFilter
+  events: EventListRelationFilter
+  files: UploadedFileListRelationFilter
+  id: IntFilter
+  imageAnalyses: ImageAnalysisListRelationFilter
+  payments: PaymentListRelationFilter
+  status: EnumStatusFilter
+  updatedAt: DateTimeFilter
+  uuid: StringFilter
+}
+
+input UserWhereUniqueInput {
+  AND: [UserWhereInput!]
+  NOT: [UserWhereInput!]
+  OR: [UserWhereInput!]
+  auth: UserAuthNullableScalarRelationFilter
+  authId: Int
+  createdAt: DateTimeFilter
+  detail: UserDetailNullableScalarRelationFilter
+  detailId: Int
+  events: EventListRelationFilter
+  files: UploadedFileListRelationFilter
+  id: Int
+  imageAnalyses: ImageAnalysisListRelationFilter
+  payments: PaymentListRelationFilter
+  status: EnumStatusFilter
+  updatedAt: DateTimeFilter
+  uuid: String
+}

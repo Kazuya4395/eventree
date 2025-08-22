@@ -1,0 +1,210 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: space("md");
+}
+
+.dialog {
+  background: palette("white100");
+  border-radius: space("sm");
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: space("lg");
+  border-bottom: 1px solid palette("base300");
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: palette("base200");
+  padding: space("xs");
+  border-radius: space("xs");
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: palette("base500");
+    color: palette("base100");
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.content {
+  padding: space("lg");
+}
+
+.eventInfo {
+  margin-bottom: space("lg");
+  padding-bottom: space("md");
+  border-bottom: 1px solid palette("base300");
+}
+
+.eventName {
+  margin-bottom: space("xs");
+}
+
+.eventDetails {
+  color: palette("base100");
+}
+
+.sectionTitle {
+  margin-bottom: space("md");
+  color: palette("black100");
+}
+
+.paymentItems {
+  margin-bottom: space("lg");
+}
+
+.paymentItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: space("md");
+  background-color: palette("base600");
+  border-radius: space("xs");
+  margin-bottom: space("sm");
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: space("xs");
+}
+
+.itemDescription {
+  color: palette("base100");
+}
+
+.summary {
+  margin-bottom: space("lg");
+  padding: space("md");
+  background-color: palette("base600");
+  border-radius: space("xs");
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: space("sm");
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &.total {
+    padding-top: space("sm");
+    border-top: 1px solid palette("base300");
+    margin-top: space("sm");
+  }
+}
+
+.paymentMethod {
+  margin-bottom: space("lg");
+}
+
+.stripeInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: space("md");
+  padding: space("md");
+  background-color: rgba(76, 175, 80, 0.1);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  border-radius: space("xs");
+}
+
+.stripeIcon {
+  font-size: 24px;
+}
+
+.paymentDescription {
+  color: palette("base100");
+  margin-top: space("xs");
+}
+
+.freeEvent {
+  text-align: center;
+  padding: space("xl");
+  background-color: rgba(76, 175, 80, 0.1);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  border-radius: space("xs");
+}
+
+.freeMessage {
+  color: palette("primary100");
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  gap: space("md");
+  padding: space("lg");
+  border-top: 1px solid palette("base300");
+  background-color: palette("base600");
+}
+
+// レスポンシブ対応
+@include mq(md) {
+  .overlay {
+    padding: space("sm");
+  }
+
+  .dialog {
+    max-height: 95vh;
+  }
+
+  .header,
+  .content,
+  .actions {
+    padding: space("md");
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .paymentItem {
+    flex-direction: column;
+    gap: space("sm");
+    align-items: flex-start;
+  }
+}
